@@ -1,5 +1,5 @@
 ---
-// "A day with me" as a scroll journey (see src/components/marketing/Journey.astro): seven moments pass a pinned clock
+// "A day with me" as a scroll journey (see src/components/marketing/Journey.astro): six moments pass a pinned clock
 // note whose face, status, rail and time follow them, the time scrubbing through the gaps between moments.
 import Band from '../band/Band.astro'
 import SectionHead from '../band/SectionHead.astro'
@@ -47,19 +47,13 @@ const STEPS = [
     pill: { tone: 'wait', icon: 'clock', label: 'Asked you a question' },
   },
   {
-    eyebrow: '5 · 10:42 · your self-DM',
-    text: "You answer when you're ready, and I finish the fix your way.",
-    face: 'eyes',
-    pill: { tone: 'work', icon: 'progress', label: 'Back on SHOP-142' },
-  },
-  {
-    eyebrow: '6 · 11:07 · back in the thread',
+    eyebrow: '5 · 11:07 · back in the thread',
     text: 'My "Done" reply goes to Emma\'s thread. It\'s on dev and the deployment checks passed. You allow merges in this repository, so my pull request is merged.',
     face: 'done',
     pill: { tone: 'ok', icon: 'check', label: 'Done' },
   },
   {
-    eyebrow: '7 · 11:58 · your self-DM',
+    eyebrow: '6 · 11:58 · your self-DM',
     text: "I cover for you, too. Heading out? Tell me in your self-DM, and what happened is waiting when you're back.",
     face: 'eyes',
     pill: { tone: 'work', icon: 'progress', label: 'Covering for you' },
@@ -79,9 +73,9 @@ const MOMENTS = LAST - 1
 const HOURS = [
   { label: '09', y: 6 },
   { label: '10', y: 42 },
-  { label: '11', y: 60 },
-  { label: '12', y: 78 },
-  { label: '13', y: 94 },
+  { label: '11', y: 55 },
+  { label: '12', y: 76 },
+  { label: '13', y: 93 },
 ]
 
 const SCRAPS = [
@@ -204,23 +198,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
               </div>
             )}
             {i === 5 && (
-              <div class="dd-jy__slot dd-jy__card dd-jy__t" style={slot(5)}>
-                <Chat title="You" isSelfDm>
-                  <CloneAsks />
-                  <Message initials="YOU" name="You" time="10:42">
-                    <div class="dd-m__t">1, take the rest by card.</div>
-                  </Message>
-                  <Message initials="YOU" name="You" time="10:42" isInThread>
-                    <div class="dd-m__t">
-                      <CloneMark />
-                      Got it. Finishing SHOP-142 with the rest taken by card.
-                    </div>
-                  </Message>
-                </Chat>
-              </div>
-            )}
-            {i === 6 && (
-              <div class="dd-jy__slot dd-jy__card dd-jy__t dd-day__done" style={slot(6)}>
+              <div class="dd-jy__slot dd-jy__card dd-jy__t dd-day__done" style={slot(5)}>
                 <Chat title="# shop-backend">
                   <EmmaAsks />
                   <Message initials="YOU" name="You" time="09:12" isInThread>
@@ -242,8 +220,8 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
                 </div>
               </div>
             )}
-            {i === 7 && (
-              <div class="dd-jy__slot dd-jy__card dd-jy__t" style={slot(7)}>
+            {i === 6 && (
+              <div class="dd-jy__slot dd-jy__card dd-jy__t" style={slot(6)}>
                 <Chat title="You" isSelfDm>
                   <Message initials="YOU" name="You" time="11:58">
                     <div class="dd-m__t">
@@ -362,7 +340,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
     justify-self: start;
   }
 
-  /* Seven pins on a line: done ones ink, the current one white and outlined, the line filled up to it. */
+  /* One pin per moment on a line: done ones ink, the current one white and outlined, the line filled up to it. */
   .dd-day__rail {
     grid-column: 1 / -1;
     align-self: end;
@@ -429,7 +407,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
     color: color-mix(in srgb, var(--on-ink) calc(clamp(0, var(--s) - var(--from), 1) * 100%), var(--ink));
   }
 
-  /* Moment 6's note sits under its pane. */
+  /* Moment 5's note sits under its pane. */
 
   .dd-day__note {
     margin-top: var(--space-4);
@@ -448,10 +426,10 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
          clock gets there: the catch-up at 12:15, as the end spacer starts. */
       .dd-day__time {
         --min: 540;
-        animation-name: dd-day-m0, dd-day-m1, dd-day-m2, dd-day-m3, dd-day-m4, dd-day-m5, dd-day-m6, dd-day-m7, dd-day-m8;
+        animation-name: dd-day-m0, dd-day-m1, dd-day-m2, dd-day-m3, dd-day-m4, dd-day-m5, dd-day-m6, dd-day-m7;
         animation-timing-function: linear;
         animation-fill-mode: forwards;
-        animation-timeline: --c0, --c1, --c2, --c3, --c4, --c5, --c6, --c7, --c8;
+        animation-timeline: --c0, --c1, --c2, --c3, --c4, --c5, --c6, --c7;
         animation-range: cover 0% cover 100%;
       }
 
@@ -551,9 +529,8 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
   @keyframes dd-day-m1 { from, to { --min: 552; } }
   @keyframes dd-day-m2 { from { --min: 552; } to { --min: 553; } }
   @keyframes dd-day-m3 { from { --min: 553; } to { --min: 631; } }
-  @keyframes dd-day-m4 { from { --min: 631; } to { --min: 642; } }
-  @keyframes dd-day-m5 { from { --min: 642; } to { --min: 667; } }
-  @keyframes dd-day-m6 { from { --min: 667; } to { --min: 718; } }
-  @keyframes dd-day-m7 { from { --min: 718; } to { --min: 735; } }
-  @keyframes dd-day-m8 { from { --min: 735; } to { --min: 780; } }
+  @keyframes dd-day-m4 { from { --min: 631; } to { --min: 667; } }
+  @keyframes dd-day-m5 { from { --min: 667; } to { --min: 718; } }
+  @keyframes dd-day-m6 { from { --min: 718; } to { --min: 735; } }
+  @keyframes dd-day-m7 { from { --min: 735; } to { --min: 780; } }
 </style>
