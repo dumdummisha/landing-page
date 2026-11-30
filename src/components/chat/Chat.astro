@@ -9,7 +9,7 @@ const { title, isSelfDm = false } = Astro.props
 ---
 
 <div class="dd-chat">
-  <div class="dd-chat__bar">{title}{isSelfDm && <span> (you)</span>}</div>
+  <div class="dd-chat__bar">{title}{isSelfDm && <span> · self-DM</span>}</div>
   <div class="dd-chat__body"><slot /></div>
 </div>
 
