@@ -8,11 +8,17 @@ import InviteButton from './InviteButton.astro'
   <div class="dd-wrap">
     <h2 class="display-xl">Want in?</h2>
     <p class="body-l dd-want__note">
-      The pilot is invite-only. Ask Michal for a place. It runs on your own Claude subscription, or on OpenAI through OpenCode (Claude Code still needs to be on your Mac).
+      The pilot is invite-only. Ask Michal for a place. It runs on your own Claude subscription through Claude Code, or on OpenAI through OpenCode. Either one is enough.
     </p>
     <div class="dd-want__cta">
       <InviteButton size="lg" />
       <NewTabLink href="https://docs.dumdummisha.ai/start/try">Read the docs first</NewTabLink>
+      <span>
+        <NewTabLink href="https://github.com/dumdummisha/desktop-downloads/releases/latest"
+          >Download for Mac (Apple silicon)</NewTabLink
+        >
+        <span class="dd-muted">Needs an invite to use</span>
+      </span>
     </div>
   </div>
   <div class="dd-peek" style="transform:rotate(var(--tilt-4));right:56px;bottom:-120px"><Mascot size={300} isLabelled /></div>
