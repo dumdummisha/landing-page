@@ -11,7 +11,9 @@
 // The section tunes it from its own wrapper: --cols (the pinned column, a gap and the cards), --focus, --note (the
 // pinned note's height), --above (what the pin holds above the note), --capspace (room for its tallest caption),
 // --gap, --ground, --start and --lean, and the same on phones under 1000px, where the captions are left to screen
-// readers to give the cards the screen. The journey ends as soon as its last caption has been seen. The far slot
+// readers to give the cards the screen. The last step is the end spacer (.dd-jy__slot--end), only as long as that
+// step stays pinned; Journey adds a tail row after it with the room the pin keeps below the focus line, so the pin
+// lets go as the last step ends and anything timed across the steps finishes while the note is pinned. The far slot
 // and the near scraps are decorative layers drifting at 0.5 and 1.6 times the page's speed over a dotted ground at
 // 0.3, which alone runs to the window's edges.
 interface Props {
@@ -42,8 +44,9 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
       }
     </div>
   </div>
-  <div class="dd-jy__in" style={`--last:${last};--rows:${last + 1};--names:${names};--timelines:${timelines}`}>
+  <div class="dd-jy__in" style={`--last:${last};--rows:${last + 2};--names:${names};--timelines:${timelines}`}>
     <slot />
+    <div class="dd-jy__tail" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -94,6 +97,7 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
 
   .dd-jy__ground,
   .dd-jy__sky,
+  .dd-jy__tail,
   .dd-jy :global(.dd-jy__slot--start) {
     display: none;
   }
@@ -109,9 +113,14 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
       }
 
       /* Animations here are longhands only: the build's CSS minifier folds an animation-timeline into the animation
-         shorthand, which browsers then drop. */
+         shorthand, which browsers then drop. The --pin-* properties are where the pin sticks, its padding and the room
+         it keeps below itself, shared by the pin and the tail. */
       .dd-jy__in {
         --s: 0;
+        --pin-top: calc(var(--focus) - var(--above, 0px) - var(--note) / 2);
+        --pin-pad-top: 0px;
+        --pin-pad-bottom: 0px;
+        --pin-below: calc(40px + var(--capspace));
         display: grid;
         grid-template-columns: var(--cols);
         grid-template-rows: repeat(var(--rows), auto);
@@ -133,9 +142,23 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
         height: var(--start);
       }
 
-      /* Long enough for the last caption to settle under the note before both leave. */
+      /* The last step's pinned stretch. 5svh is the value it already had; no source for it is recorded. */
       .dd-jy :global(.dd-jy__slot--end) {
-        min-height: calc(var(--note) / 2 + 40px + var(--capspace) + 5svh);
+        min-height: 5svh;
+      }
+
+      /* The room the pin needs below the focus line, less the row gap above the tail, so the pin lets go as the last
+         step ends, or up to a row gap later when it needs less room than that gap. Not a timeline: nothing is timed
+         here. */
+      .dd-jy__tail {
+        display: block;
+        grid-column: 1 / -1;
+        grid-row: -2 / -1;
+        height: max(
+          0px,
+          var(--pin-top) + var(--above, 0px) + var(--note) + var(--pin-pad-top) + var(--pin-pad-bottom) +
+            var(--pin-below) - var(--focus) - var(--gap, var(--space-4))
+        );
       }
 
       /* The pinned column: the note centred on the focus line, the current step's caption under it. */
@@ -150,8 +173,10 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
 
       /* Pins stop at the journey's end, so the note keeps the caption's room below it and leaves above it. */
       .dd-jy :global(.dd-jy__pin) {
-        top: calc(var(--focus) - var(--above, 0px) - var(--note) / 2);
-        margin-bottom: calc(40px + var(--capspace));
+        top: var(--pin-top);
+        padding-top: var(--pin-pad-top);
+        padding-bottom: var(--pin-pad-bottom);
+        margin-bottom: var(--pin-below);
       }
 
       .dd-jy :global(.dd-jy__cap) {
@@ -233,6 +258,10 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
          under it, the captions are left to screen readers, and the paper goes, leaving the dotted ground. */
       @media (max-width: 999px) {
         .dd-jy__in {
+          --pin-top: 0px;
+          --pin-pad-top: var(--space-2);
+          --pin-pad-bottom: var(--space-3);
+          --pin-below: 0px;
           grid-template-columns: minmax(0, 600px);
           justify-content: center;
         }
@@ -245,14 +274,14 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
           height: calc(var(--focus) - var(--gap, var(--space-4)) + var(--space-4));
         }
 
+        /* The last step's pinned stretch on phones, the value it already had. */
         .dd-jy :global(.dd-jy__slot--end) {
           min-height: var(--space-9);
         }
 
         .dd-jy :global(.dd-jy__pin) {
-          top: 0;
-          margin: 0 calc(-1 * var(--space-4));
-          padding: var(--space-2) var(--space-4) var(--space-3);
+          margin-inline: calc(-1 * var(--space-4));
+          padding-inline: var(--space-4);
           background: var(--ground);
           z-index: 4;
         }
