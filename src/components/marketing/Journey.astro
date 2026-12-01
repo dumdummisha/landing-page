@@ -1,12 +1,15 @@
 ---
 // A landing section told as a scroll journey, with no script. The story slot holds, in reading order, a pinned note
-// (.dd-jy__pin), one caption per step (.dd-jy__cap) and the cards. Step k's card sits in grid row k + 1 (row 1 is
-// a .dd-jy__slot--start spacer for step 0, whose --c0 is in scope for a section that animates something before
-// step 1) and is a view timeline named --ck (.dd-jy__t) whose port is the focus line. --s, the step, is the last
-// card whose top has crossed that line: one constant animation per step on its card's timeline, held after its
-// range, and the later step wins. Anything shown for steps --from to --to takes .dd-jy__on. Without scroll-driven
-// animations, or in a window too short for the pinned layout, the captions sit between their cards and --s is the
-// last step, the end of the story.
+// (.dd-jy__pin), the captions (.dd-jy__cap) and the slots (.dd-jy__slot): rows 1 to `rows`, each slot in the grid row
+// its --row names, from a .dd-jy__slot--start spacer through the cards to a .dd-jy__slot--end spacer. Step k is a
+// view timeline named --ck (.dd-jy__t) whose port is the focus line, so it starts when its own top reaches that
+// line: the start spacer for step 0 (its --c0 is in scope for a section that animates something before step 1), a
+// card, or a part of a card whose lines come later than the rest of it, which then holds two steps or more, and the
+// end spacer for the last step. --s, the step, is the last timeline whose top has crossed that line: one constant
+// animation per step on its timeline, held after its range, and the later step wins. Anything shown for steps
+// --from to --to takes .dd-jy__on, captions too, so the steps of one card can share a caption. Without
+// scroll-driven animations, or in a window too short for the pinned layout, the captions sit between their cards
+// and --s is the last step, the end of the story.
 //
 // The section tunes it from its own wrapper: --cols (the pinned column, a gap and the cards), --focus, --note (the
 // pinned note's height), --above (what the pin holds above the note), --capspace (room for its tallest caption),
@@ -18,11 +21,12 @@
 // 0.3, which alone runs to the window's edges.
 interface Props {
   last: number
+  rows: number
   // Placed in percent of the journey, sized in pixels; color is a CSS colour.
   near: { x: number; y: number; size: number; color: string; rotate: number }[]
 }
 
-const { last, near } = Astro.props
+const { last, rows, near } = Astro.props
 const steps = Array.from({ length: last }, (_, i) => i + 1)
 const timelines = steps.map((step) => `--c${step}`).join(',')
 const names = steps.map((step) => `dd-jy-s${step}`).join(',')
@@ -44,7 +48,7 @@ const names = steps.map((step) => `dd-jy-s${step}`).join(',')
       }
     </div>
   </div>
-  <div class="dd-jy__in" style={`--last:${last};--rows:${last + 2};--names:${names};--timelines:${timelines}`}>
+  <div class="dd-jy__in" style={`--last:${last};--rows:${rows + 1};--names:${names};--timelines:${timelines}`}>
     <slot />
     <div class="dd-jy__tail" aria-hidden="true"></div>
   </div>

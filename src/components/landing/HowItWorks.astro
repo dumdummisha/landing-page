@@ -184,7 +184,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
     finished feature end to end with cURL. Anything that needs a decision comes back to you.
   </SectionHead>
   <div class="dd-jr">
-    <Journey last={LAST} near={SCRAPS}>
+    <Journey last={LAST} rows={CAPTIONS.length} near={SCRAPS}>
       {
         PLANES.map((plane) => (
           <i
