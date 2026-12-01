@@ -184,7 +184,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
     finished feature end to end with cURL. Anything that needs a decision comes back to you.
   </SectionHead>
   <div class="dd-jr">
-    <Journey last={LAST} near={SCRAPS}>
+    <Journey last={LAST} rows={CAPTIONS.length} near={SCRAPS}>
       {
         PLANES.map((plane) => (
           <i
@@ -260,8 +260,8 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
             )}
             {i === 2 && (
               <div class="dd-jy__slot dd-jy__card dd-jy__t" style={slot(2)}>
-                <Chat title="Leo Novak" isSelfDm>
-                  <Message initials="LN" name="Leo Novak" time="10:31">
+                <Chat title="You" isSelfDm>
+                  <Message initials="YOU" name="You" time="10:31">
                     <div class="dd-m__t">
                       <CloneMark />
                       <b>Question</b> · SHOP-142 When a gift card covers only part of the cart, should the guest pay
@@ -278,7 +278,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
                     <StatusPill tone="wait" icon="clock" label="Waiting for your answer" />
                   </span>
                   <div class="dd-jy__on" style={span(3, LAST)}>
-                    <Message initials="LN" name="Leo Novak" time="10:42">
+                    <Message initials="YOU" name="You" time="10:42">
                       <div class="dd-m__t">1, take the rest by card.</div>
                     </Message>
                   </div>
@@ -314,7 +314,7 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
             {i === 10 && (
               <div class="dd-jy__slot dd-jy__card dd-jy__t" style={slot(10)}>
                 <Chat title="# shop-backend">
-                  <Message initials="LN" name="Leo Novak" time="11:07">
+                  <Message initials="YOU" name="You" time="11:07">
                     <div class="dd-m__t">
                       <CloneMark />
                       <b>Done.</b> Guest checkout with a gift card works on dev, and the deployment checks passed.

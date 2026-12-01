@@ -9,7 +9,7 @@ import Message from '../chat/Message.astro'
 import ReactionChip from '../chat/ReactionChip.astro'
 
 const EMMA = { initials: 'EL', name: 'Emma Lee', isColleague: true }
-const LEO = { initials: 'LN', name: 'Leo Novak', isColleague: false }
+const YOU = { initials: 'YOU', name: 'You', isColleague: false }
 
 const SCENES = [
   {
@@ -20,8 +20,8 @@ const SCENES = [
   },
   {
     who: 'PMs',
-    chat: { title: 'Leo Novak', isSelfDm: true },
-    ask: { ...LEO, time: '09:40', text: 'What does SHOP-150 leave out of scope?' },
+    chat: { title: 'You', isSelfDm: true },
+    ask: { ...YOU, time: '09:40', text: 'What does SHOP-150 leave out of scope?' },
     reply: {
       time: '09:41',
       lines: ['Foreign-currency gift cards and gift-card refunds.', 'The ticket lists both as later work.'],
@@ -29,8 +29,8 @@ const SCENES = [
   },
   {
     who: 'Designers',
-    chat: { title: 'Leo Novak', isSelfDm: true },
-    ask: { ...LEO, time: '10:05', text: 'Render the checkout screen from this Figma link and list its button labels.' },
+    chat: { title: 'You', isSelfDm: true },
+    ask: { ...YOU, time: '10:05', text: 'Render the checkout screen from this Figma link and list its button labels.' },
     reply: {
       time: '10:06',
       lines: ['Apply gift card, Pay now and Back to cart.', 'Top to bottom, from the Checkout frame.'],
@@ -72,7 +72,7 @@ if (SCENES.length !== 4) {
           <Chat title={chat.title} isSelfDm={chat.isSelfDm}>
             <Message {...author}>
               <div class="dd-m__t">
-                {author.isColleague && <span style="color:var(--link)">@Leo </span>}
+                {author.isColleague && <span style="color:var(--link)">@you </span>}
                 {text}
               </div>
               <div class="dd-sc__react">
@@ -86,7 +86,7 @@ if (SCENES.length !== 4) {
                 <i style="--dot:2" />
               </span>
               <div class="dd-sc__said">
-                <Message {...LEO} time={reply.time} isInThread>
+                <Message {...YOU} time={reply.time} isInThread>
                   <div class="dd-m__t">
                     <CloneMark />
                     {reply.lines[0]}
