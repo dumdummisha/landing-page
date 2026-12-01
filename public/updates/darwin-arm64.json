@@ -1,13 +1,13 @@
 {
-  "currentRelease": "0.1.0",
+  "currentRelease": "0.1.1",
   "releases": [
     {
-      "version": "0.1.0",
+      "version": "0.1.1",
       "updateTo": {
-        "name": "0.1.0",
-        "url": "https://github.com/dumdummisha/desktop-downloads/releases/download/v0.1.0/Misha-0.1.0-darwin-arm64.zip",
-        "sha256": "6f2935c4efb4e3e3682b551d9705599e6455f79f2179a7c0e26fd8f289b0fba9",
-        "size": 130445802
+        "name": "0.1.1",
+        "url": "https://github.com/dumdummisha/desktop-downloads/releases/download/v0.1.1/Misha-0.1.1-darwin-arm64.zip",
+        "sha256": "296a253636b89b19d58fae82381208e95c8422f9fa6bc11245d8c106711550b3",
+        "size": 130395738
       }
     }
   ]
