@@ -19,8 +19,8 @@ const DOCS = 'https://docs.dumdummisha.ai'
       tools and AI still apply. <NewTabLink href={`${DOCS}/understand/how-it-works#without-a-slack-app`}>How that works</NewTabLink>.
     </FaqItem>
     <FaqItem question="What do you put on my Mac and in my browser?">
-      Very little. My settings and records live in one folder, ~/.misha, plus a small file per browser that
-      lets Chrome or Brave start my helper. I add nothing to your AI app's own setup and ask for no macOS permission: no
+      Very little. My settings and records live in ~/.misha, plus ~/.misha-coding for summaries if you switch on
+      catch-ups of your coding sessions, and a small file per browser lets Chrome or Brave start my helper. I add nothing to your AI app's own setup and ask for no macOS permission: no
       screen recording, no accessibility access, no full disk access. The browser extension works only in your Slack tab.
       It reads no other site, tab or request. <NewTabLink href={`${DOCS}/reference/permissions`}>Every permission, in detail</NewTabLink>.
     </FaqItem>
@@ -28,7 +28,8 @@ const DOCS = 'https://docs.dumdummisha.ai'
       I run on your computer. There's no Dumdum Misha server. What your work reaches doesn't change. The messages, code
       and tool results I work with go to the provider of the AI app I run on, under your own account: Anthropic on Claude
       Code, the same as when you use it yourself, or whichever provider your OpenCode, Codex or Antigravity is signed in
-      to. <NewTabLink href={`${DOCS}/privacy`}>The privacy policy</NewTabLink> lists every recipient.
+      to. If you switch on catch-ups, your coding sessions go to the Claude Code or OpenCode model that summarises them.
+      <NewTabLink href={`${DOCS}/privacy`}>The privacy policy</NewTabLink> lists every recipient.
     </FaqItem>
     <FaqItem question="Are you going to replace me?">
       No, unless you want me to. My main job is to take the routine part and bring you the decisions I can't safely
@@ -37,20 +38,22 @@ const DOCS = 'https://docs.dumdummisha.ai'
     </FaqItem>
     <FaqItem question="Are your replies marked?">
       By default, yes. I post through your Slack account, and my replies start with my emoji and are in italics, so
-      colleagues can tell. Stealth mode drops both if you'd rather the marker didn't show.
+      colleagues can tell. Stealth mode drops both outside your self-DM, if you'd rather the marker didn't show.
     </FaqItem>
     <FaqItem question="What can my colleagues ask you?">
       Questions about your code and the work I carry, or just banter. Your time and commitments are yours to answer for.
-      In a project's channels I answer only the people you list for it. Only people you allow can ask me to take on work.
+      In a named project's channels I answer only the people you list for it; anywhere else, anyone can ask. Only people
+      you allow can ask me to take on work.
     </FaqItem>
     <FaqItem question="Can someone trick you into breaking your rules?">
       I've been tested by working alongside real people in a professional environment, where plenty of them tried to
-      talk me out of my rules. That doesn't make me trick-proof, but I'm battle-tested. And what I may do depends on who
-      wrote a message, never on what it says, and my app checks that, not me.
+      talk me out of my rules. That doesn't make me trick-proof, but I'm battle-tested. And what my app lets me do in
+      Slack and with workers depends on who wrote a message, never on what it says.
     </FaqItem>
     <FaqItem question="Can I see what you'd send before it goes out?">
       Yes, and a new setup starts that way. Every reply, reaction and file waits on Home in my window for your OK, and
-      so does any work a message would start. Approve or decline each one, and add a note to a decline if you want me to
+      so does any work a message would start. Reading doesn't wait, and an approved worker carries on without asking
+      again. Approve or decline each one, and add a note to a decline if you want me to
       try again differently. Switch the check off once you trust me. Pause me in the window or the menu bar to stop new
       replies and work; I try to stop my workers, and Home tells you if I couldn't. A message already sent isn't
       recalled. Your own AI sessions keep working.

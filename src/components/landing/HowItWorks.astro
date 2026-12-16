@@ -67,9 +67,9 @@ const CAPTIONS = [
   },
   {
     eyebrow: '9 of 10 · Worker · Deployment check',
-    title: 'I check every deploy.',
-    text: 'Checked after every deploy, before I tell anyone it worked.',
-    worker: { title: 'Deployment check', note: 'run after every deploy', result: 'passed', nudge: 14 },
+    title: 'I check the deploy.',
+    text: 'Where a merge deploys to dev and I have access, I check the change before I tell anyone it worked.',
+    worker: { title: 'Deployment check', note: 'run after the deploy to dev', result: 'passed', nudge: 14 },
   },
   {
     eyebrow: '10 of 10 · Reply',
@@ -180,8 +180,9 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
 <Band tone="tint" id="how">
   <SectionHead eyebrow="How it works" title="I listen. My workers do the work.">
     Slack sends me requests. I answer what I can from the threads and your code, and hand real work to workers on your
-    computer, which can run side by side. They plan, write the code on a branch and get both reviewed by a second AI.
-    Where you allow it, they merge and check the change on dev. Anything that needs a decision comes back to you.
+    computer, which can run side by side. By default they plan, write the code on a branch and get both reviewed by a
+    second AI. Where you allow it, they merge, and where that deploys to dev, they check the change. Anything that needs
+    a decision comes back to you.
   </SectionHead>
   <div class="dd-jr">
     <Journey last={LAST} rows={CAPTIONS.length} near={SCRAPS}>

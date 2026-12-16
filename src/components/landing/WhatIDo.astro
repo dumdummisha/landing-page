@@ -22,7 +22,7 @@ import Scribble from '../quirks/Scribble.astro'
       title="In Slack"
       items={[
         'Picks up messages that need you.',
-        'Replies in the thread, marked as your clone, or unmarked in stealth mode.',
+        'Replies in the thread, marked as your clone, or unmarked outside your self-DM in stealth mode.',
         'Answers code questions in project channels.',
         'Chats in the team channels you allow.',
         'Steps aside when someone wants the real you.',
@@ -36,9 +36,9 @@ import Scribble from '../quirks/Scribble.astro'
       drop={32}
       items={[
         'Analyzes the question itself, and whether the request makes sense, before touching anything.',
-        'Has a second AI review the plan before any code.',
-        'Writes the code on a branch. A second AI reviews it.',
-        'Merges where you allow it and checks the change on dev.',
+        'By default, has a second AI review the plan before any code.',
+        'Writes the code on a branch, and by default a second AI reviews it.',
+        'Merges where you allow it, and checks the change where that deploys to dev.',
         'Reviews pull requests.',
       ]}
     />
@@ -47,7 +47,7 @@ import Scribble from '../quirks/Scribble.astro'
       tilt={4}
       title="For you"
       items={[
-        'Ask for a code explanation or a catch-up on your coding sessions.',
+        'Ask for a code explanation, or, once you switch it on, a catch-up on your Claude Code and OpenCode sessions.',
         'Out swimming? Your clone watches Slack.',
         'Get updates and answer questions in your self-DM.',
         'Choose who may ask your clone for changes.',
