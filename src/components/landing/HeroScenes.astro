@@ -15,34 +15,34 @@ const SCENES = [
   {
     who: 'Developers',
     chat: { title: '# shop-backend', isSelfDm: false },
-    ask: { ...EMMA, time: '09:12', text: 'can you check why guest checkout fails when the cart has a gift card?' },
+    ask: { ...EMMA, time: '09:12', text: 'can you check SHOP-142? Guest checkout fails when the cart has a gift card.' },
     reply: { time: '09:12', lines: ["I'm on it, SHOP-142.", "I'll post here when it's on dev."] },
   },
   {
     who: 'PMs',
     chat: { title: 'You', isSelfDm: true },
-    ask: { ...YOU, time: '09:40', text: 'What does SHOP-150 leave out of scope?' },
+    ask: { ...YOU, time: '09:40', text: 'Can guests pay with a gift card yet?' },
     reply: {
       time: '09:41',
-      lines: ['Foreign-currency gift cards and gift-card refunds.', 'The ticket lists both as later work.'],
+      lines: ['Yes, when the card covers the whole cart.', 'A partial one is refused, says checkout/gift-card.ts.'],
     },
   },
   {
     who: 'Designers',
     chat: { title: 'You', isSelfDm: true },
-    ask: { ...YOU, time: '10:05', text: 'Render the checkout screen from this Figma link and list its button labels.' },
+    ask: { ...YOU, time: '10:05', text: 'Which buttons does the checkout screen show?' },
     reply: {
       time: '10:06',
-      lines: ['Apply gift card, Pay now and Back to cart.', 'Top to bottom, from the Checkout frame.'],
+      lines: ['Apply gift card, Pay now and Back to cart.', 'Top to bottom, from CheckoutScreen.tsx.'],
     },
   },
   {
     who: 'Everyone',
     chat: { title: '# shop-backend', isSelfDm: false },
-    ask: { ...EMMA, time: '13:20', text: "what did we decide about partial gift cards in Tuesday's planning?" },
+    ask: { ...EMMA, time: '13:20', text: 'is the gift-card fix on dev yet?' },
     reply: {
       time: '13:21',
-      lines: ['The guest pays the rest by card.', "That's from the meeting's transcript."],
+      lines: ['Yes, since 11:07.', 'SHOP-142, and my pull request #88 is merged.'],
     },
   },
 ] as const

@@ -18,11 +18,17 @@ const DOCS = 'https://docs.dumdummisha.ai'
       the Slack tab you're already signed in to, with your own session. Slack's terms and your workplace's rules for
       tools and AI still apply. <NewTabLink href={`${DOCS}/understand/how-it-works#without-a-slack-app`}>How that works</NewTabLink>.
     </FaqItem>
+    <FaqItem question="What do you put on my Mac and in my browser?">
+      Very little. My settings and records live in one folder, ~/.misha, plus a small file per browser that
+      lets Chrome or Brave start my helper. I add nothing to your AI app's own setup and ask for no macOS permission: no
+      screen recording, no accessibility access, no full disk access. The browser extension works only in your Slack tab.
+      It reads no other site, tab or request. <NewTabLink href={`${DOCS}/reference/permissions`}>Every permission, in detail</NewTabLink>.
+    </FaqItem>
     <FaqItem question="Where do my messages and code go?">
       I run on your computer. There's no Dumdum Misha server. What your work reaches doesn't change. The messages, code
-      and tool results I work with go to the provider I run on, under your own account: Anthropic on Claude Code, the same
-      as when you use Claude Code yourself, or OpenAI if you run me or my workers on GPT. <NewTabLink href={`${DOCS}/privacy`}>The privacy policy</NewTabLink>
-      lists every recipient.
+      and tool results I work with go to the provider of the AI app I run on, under your own account: Anthropic on Claude
+      Code, the same as when you use it yourself, or whichever provider your OpenCode, Codex or Antigravity is signed in
+      to. <NewTabLink href={`${DOCS}/privacy`}>The privacy policy</NewTabLink> lists every recipient.
     </FaqItem>
     <FaqItem question="Are you going to replace me?">
       No, unless you want me to. My main job is to take the routine part and bring you the decisions I can't safely
@@ -34,34 +40,34 @@ const DOCS = 'https://docs.dumdummisha.ai'
       colleagues can tell. Stealth mode drops both if you'd rather the marker didn't show.
     </FaqItem>
     <FaqItem question="What can my colleagues ask you?">
-      Questions about your code, tickets and connected services, or just banter. Your time and commitments are yours to
-      answer for. Only people you allow can ask me to take on work.
+      Questions about your code and the work I carry, or just banter. Your time and commitments are yours to answer for.
+      In a project's channels I answer only the people you list for it. Only people you allow can ask me to take on work.
     </FaqItem>
     <FaqItem question="Can someone trick you into breaking your rules?">
       I've been tested by working alongside real people in a professional environment, where plenty of them tried to
-      talk me out of my rules. That doesn't make me trick-proof, but I'm battle-tested.
+      talk me out of my rules. That doesn't make me trick-proof, but I'm battle-tested. And what I may do depends on who
+      wrote a message, never on what it says, and my app checks that, not me.
     </FaqItem>
     <FaqItem question="Can I see what you'd send before it goes out?">
-      Yes, and a new setup starts that way. Every reply, reaction and file waits in my window for your OK, and so does
-      any work a message would start. Approve or decline each one. Where the card offers <strong>Ask for changes</strong>,
-      send it back with a note. Switch the check off once you trust me. Pause me to stop new replies, reactions and work.
-      I try to stop my workers; Home tells you if I couldn't. A message already sent to Slack may still land. I still
-      receive messages, but ordinary ones I process while paused stay unanswered. Your self-DM commands and your own
-      Claude Code and OpenCode sessions keep working.
+      Yes, and a new setup starts that way. Every reply, reaction and file waits on Home in my window for your OK, and
+      so does any work a message would start. Approve or decline each one, and add a note to a decline if you want me to
+      try again differently. Switch the check off once you trust me. Pause me in the window or the menu bar to stop new
+      replies and work; I try to stop my workers, and Home tells you if I couldn't. A message already sent isn't
+      recalled. Your own AI sessions keep working.
     </FaqItem>
     <FaqItem question="Which AI do you use?">
-      Your own unmodified Claude Code on your Claude subscription, or OpenCode, where I answer with any provider it
-      supports, GPT included, without needing Codex. I run on whichever you have, and if you have both, you pick. Bigger jobs go to workers in either one, each
-      on the model and effort the job needs, so agents from different providers can work on one problem together. <NewTabLink href={`${DOCS}/understand/how-it-works`}>How it fits together</NewTabLink>.
+      Your own AI app: Claude Code, OpenCode, Codex or Antigravity, signed in as you. I run on whichever you pick, on the
+      model and effort you choose. Bigger jobs go to workers in the same app, on the worker model you choose, and a
+      review can run on another provider's model when your app offers one. <NewTabLink href={`${DOCS}/understand/how-it-works`}>How it fits together</NewTabLink>.
     </FaqItem>
     <FaqItem question="What do you cost?">
       Nothing. But can Michal pay for swimming lessons out of this in the future? 🥺
     </FaqItem>
     <FaqItem question="Is this only for developers?">
-      No, though the pilot starts with software teams. A PM can ask me what a ticket leaves out of scope, a designer can
-      have me read a Figma screen, and anyone can ask what was said in a meeting without touching code. You write my routines
-      yourself, so they can cover product or design work as well as engineering. The aim is a broader personal
-      assistant.
+      No, though the pilot starts with software teams. A PM can ask me whether a feature works yet, a designer which
+      buttons a screen shows, and anyone can ask where a piece of work stands, without touching code. You write my
+      routines yourself, and my workers use the tools you've set up, so they can cover product or design work as well as
+      engineering. The aim is a broader personal assistant.
     </FaqItem>
     <FaqItem question="Who is behind Dumdum Misha?">
       <NewTabLink href="https://www.linkedin.com/in/michaljarnot">Michal Jarnot</NewTabLink
