@@ -54,7 +54,7 @@ const CAPTIONS = [
   },
   {
     eyebrow: '6 · 11:58 · your self-DM',
-    text: "I cover for you, too. Heading out? Tell me in your self-DM, and what happened is waiting when you're back.",
+    text: "I cover for you, too. Heading out? Tell me in your self-DM. I keep answering, and anything that needs you lands there.",
     face: 'eyes',
     pill: { tone: 'work', icon: 'progress', label: 'Covering for you' },
   },
@@ -66,8 +66,8 @@ const CAPTIONS = [
   },
 ] as const
 
-// The caption each step of the journey shows. Moment 6's catch-up comes later in the day than the rest of its pane,
-// so it is a step of its own, which starts when the catch-up reaches the focus line.
+// The caption each step of the journey shows. Moment 6's brief comes later in the day than the rest of its pane,
+// so it is a step of its own, which starts when the brief reaches the focus line.
 const STEPS = [0, 1, 2, 3, 4, 5, 6, 6, 7]
 
 const LAST = STEPS.length - 1
@@ -194,7 +194,7 @@ const slot = (caption: number) => `${row(caption)};${timeline(STEPS.indexOf(capt
                       <b>Request</b> <span style="color:var(--link)">Emma in #shop-backend, 09:12</span>
                     </div>
                     <div class="dd-m__t">
-                      <b>Delivers</b> a ticket and a fix, each reviewed by a second AI
+                      <b>Delivers</b> a fix, its plan and its code each reviewed by a second AI
                     </div>
                     <div class="dd-m__t">
                       <b>Lands</b> on dev, deployment checked, then a reply in Emma's thread
@@ -239,14 +239,13 @@ const slot = (caption: number) => `${row(caption)};${timeline(STEPS.indexOf(capt
                   <div class="dd-jy__t" style={timeline(STEPS.indexOf(i))}>
                     <Message initials="YOU" name="You" time="11:58">
                       <div class="dd-m__t">
-                        Going swimming. Can you watch Slack, tell me if anything needs me, and send a GIF to anyone who
-                        tries to jailbreak you?
+                        Going swimming. Can you watch Slack and tell me if anything needs me?
                       </div>
                     </Message>
                     <Message initials="YOU" name="You" time="11:58" isInThread>
                       <div class="dd-m__t">
                         <CloneMark />
-                        Deal. I'll handle what I can and leave anything that needs you here. Enjoy the swim.
+                        Deal. I'll handle what I can and bring anything that needs you here.
                       </div>
                     </Message>
                   </div>
@@ -254,14 +253,13 @@ const slot = (caption: number) => `${row(caption)};${timeline(STEPS.indexOf(capt
                     class="dd-jy__t dd-jy__on"
                     style={`${timeline(STEPS.lastIndexOf(i))};${span(STEPS.lastIndexOf(i), LAST)}`}
                   >
-                    <Message initials="YOU" name="You" time="12:15" isInThread>
+                    <Message initials="YOU" name="You" time="12:15">
                       <div class="dd-m__t">
                         <CloneMark />
-                        <b>While you were out</b>
+                        <b>Brief</b> · shop-backend
                       </div>
-                      <div class="dd-m__t">Emma asked if the gift-card fix is ready to test. I told her it's on dev.</div>
-                      <div class="dd-m__t">Max asked for the staging password. I said no and sent the GIF.</div>
-                      <div class="dd-m__t">Nothing else needs your answer.</div>
+                      <div class="dd-m__t">Max wants 15 minutes with you about gift-card refunds today.</div>
+                      <div class="dd-m__t">I didn't promise your time.</div>
                     </Message>
                   </div>
                 </Chat>
@@ -360,7 +358,7 @@ const slot = (caption: number) => `${row(caption)};${timeline(STEPS.indexOf(capt
 
   /* One pin per moment on a line: done ones ink, the current one white and outlined, the line filled up to it. A
      pin is done once its last step has passed. The fill reads --s as the pin's number, which holds while every step up
-     to the last pin is a moment of its own; the catch-up's extra step comes after it. */
+     to the last pin is a moment of its own; the brief's extra step comes after it. */
   .dd-day__rail {
     grid-column: 1 / -1;
     align-self: end;
@@ -442,7 +440,7 @@ const slot = (caption: number) => `${row(caption)};${timeline(STEPS.indexOf(capt
       }
 
       /* The clock scrubs from each step's time to the next while that step crosses the focus line: the start spacer
-         from 09:00 to the first moment, the 11:58 lines to the catch-up's 12:15 and the catch-up on to 13:00, which the
+         from 09:00 to the first moment, the 11:58 lines to the brief's 12:15 and the brief on to 13:00, which the
          end spacer holds until the note lets go. */
       .dd-day__time {
         --min: 540;

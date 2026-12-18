@@ -5,18 +5,18 @@ import ToolChip from '../marketing/ToolChip.astro'
 ---
 
 <Band tone="tint" id="works-with">
-  <SectionHead eyebrow="Works with" title="Your tools, plus eight of my own.">
-    I use the tools you've already connected. These eight connectors are my own: small, built for the job, running
-    locally on your Mac, and each one optional.
+  <SectionHead eyebrow="Works with" title="Your AI app, your tools.">
+    I run on the AI app you already use, and I read Slack and your code myself. My workers load your own setup, the
+    MCP servers, skills and sign-ins you already have, so they work with whatever you've connected. I bring no
+    connectors of my own.
   </SectionHead>
   <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-start">
     <ToolChip name="Slack" icon="chat" drop={0} />
-    <ToolChip name="GitHub" icon="branch" drop={14} />
-    <ToolChip name="Jira and Confluence" icon="ticket" drop={4} />
-    <ToolChip name="Figma" icon="frame" drop={18} />
-    <ToolChip name="Fireflies (meeting notes)" icon="microphone" drop={8} />
-    <ToolChip name="Google Workspace" icon="page" drop={16} />
-    <ToolChip name="AWS" icon="cloud" drop={2} />
-    <ToolChip name="Browser control" icon="laptop" drop={12} />
+    <ToolChip name="Your git repositories" icon="branch" drop={14} />
+    <ToolChip name="Claude Code" icon="spark" drop={4} />
+    <ToolChip name="OpenCode" icon="spark" drop={18} />
+    <ToolChip name="Codex" icon="spark" drop={8} />
+    <ToolChip name="Antigravity" icon="spark" drop={16} />
+    <ToolChip name="Your MCP servers and skills" icon="plug" drop={2} />
   </div>
 </Band>

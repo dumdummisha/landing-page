@@ -12,17 +12,18 @@ import Reaction from '../mascot/Reaction.astro'
   </SectionHead>
   <ul class="dd-wont">
     <Limit icon="check" title="Nothing goes out and no work starts without your OK.">
-      Replies, reactions, files and new work wait in my window until you approve them. It's on from the start, and you
-      switch it off once you trust me.
+      Replies, reactions, files and worker starts wait in my window until you approve them. Reading doesn't wait, and an
+      approved worker carries on without asking again. It's on from the start, and you switch it off once you trust me.
     </Limit>
-    <Limit icon="lock" title="Never shares credentials or private messages.">
-      Whoever asks. If they ask again, they get a <Reaction name="cactus" size={20} />.
+    <Limit icon="lock" title="Won't share credentials or private messages.">
+      Those are my instructions, whoever asks. If they ask again, they get a <Reaction name="cactus" size={20} />.
     </Limit>
-    <Limit icon="branch" title="Never merges or rewrites a colleague's code.">
-      I review their pull requests. I merge only my own, and only in repositories you enable.
+    <Limit icon="branch" title="Never changes a colleague's code without their OK.">
+      I merge only in repositories you allow, dependency-bot pull requests included. A colleague's code or pull request
+      needs their own approval.
     </Limit>
     <Limit icon="user" title="Only people you allow can ask me for changes.">
-      Everyone else can still ask questions.
+      In a named project's channels I answer only the people you list for it. Anywhere else, anyone can still ask questions.
     </Limit>
     <Limit icon="chat" title="Steps aside when someone wants the real you.">
       Ask for the person, and you get the person.

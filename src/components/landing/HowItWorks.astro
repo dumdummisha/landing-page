@@ -27,8 +27,8 @@ const CAPTIONS = [
   },
   {
     eyebrow: '2 of 10 · A question',
-    title: "If I'm unsure, I ask you.",
-    text: 'The question goes to your self-DM, not the thread, so nobody watches me guess.',
+    title: "If a decision is yours, I ask you.",
+    text: 'The question goes to your self-DM, not the thread, with the options and the one I suggest.',
   },
   {
     eyebrow: '3 of 10 · Your answer',
@@ -42,10 +42,10 @@ const CAPTIONS = [
     worker: { title: 'Analysis', note: 'what has to change, and where?', result: 'guest checkout · gift card', nudge: 0 },
   },
   {
-    eyebrow: '5 of 10 · Worker · Ticket',
-    title: 'I write the ticket.',
-    text: 'Drafted from the thread and linked back to it, so the thread and the ticket point at each other.',
-    worker: { title: 'Ticket', note: 'drafted from the thread, linked back', result: 'SHOP-142 drafted', nudge: 16 },
+    eyebrow: '5 of 10 · Worker · Plan',
+    title: 'I get the plan reviewed.',
+    text: 'Before any code, a second AI reviews the plan.',
+    worker: { title: 'Plan', note: 'reviewed by a second AI before any code', result: 'plan approved', nudge: 16 },
   },
   {
     eyebrow: '6 of 10 · Worker · Code',
@@ -56,20 +56,20 @@ const CAPTIONS = [
   {
     eyebrow: '7 of 10 · Worker · Review',
     title: 'A second AI reviews it.',
-    text: 'The ticket and the code are each reviewed by a second AI, not by me.',
-    worker: { title: 'Review', note: 'ticket and code, each by a second AI', result: 'both reviewed', nudge: 20 },
+    text: "The pull request gets its own reviewer, on another provider's model when your AI app offers one.",
+    worker: { title: 'Review', note: 'the pull request, by a second AI', result: 'approved', nudge: 20 },
   },
   {
     eyebrow: '8 of 10 · Worker · Deploy',
     title: 'I ship it.',
-    text: 'You allow merges in this repository, so I merge my pull request and deploy it.',
-    worker: { title: 'Deploy', note: 'my pull request, merged and deployed', result: 'on dev', nudge: 6 },
+    text: 'You allow merges in this repository, so once the checks pass I merge my pull request and it goes to dev.',
+    worker: { title: 'Deploy', note: 'my pull request, merged and on dev', result: 'on dev', nudge: 6 },
   },
   {
     eyebrow: '9 of 10 · Worker · Deployment check',
-    title: 'I check every deploy.',
-    text: 'Checked after every deploy, before I tell anyone it worked.',
-    worker: { title: 'Deployment check', note: 'run after every deploy', result: 'passed', nudge: 14 },
+    title: 'I check the deploy.',
+    text: 'Where a merge deploys to dev and I have access, I check the change before I tell anyone it worked.',
+    worker: { title: 'Deployment check', note: 'run after the deploy to dev', result: 'passed', nudge: 14 },
   },
   {
     eyebrow: '10 of 10 · Reply',
@@ -96,7 +96,7 @@ const CLONE_PILLS = [
   { tone: 'wait', icon: 'clock', label: 'Waiting for your answer' },
   { tone: 'work', icon: 'progress', label: 'Got your answer' },
   { tone: 'work', icon: 'progress', label: 'Working · Analysis' },
-  { tone: 'work', icon: 'progress', label: 'Working · Ticket' },
+  { tone: 'work', icon: 'progress', label: 'Working · Plan' },
   { tone: 'work', icon: 'progress', label: 'Working · Code' },
   { tone: 'work', icon: 'progress', label: 'Working · Review' },
   { tone: 'work', icon: 'progress', label: 'Working · Deploy' },
@@ -179,9 +179,10 @@ const slot = (step: number) => `--row:${step + 1};view-timeline-name:--c${step}`
 
 <Band tone="tint" id="how">
   <SectionHead eyebrow="How it works" title="I listen. My workers do the work.">
-    Slack sends me requests, and I hand them to workers that run in parallel in the background. Each takes one ticket.
-    It writes the code, a second AI reviews the change, then it deploys and runs the deployment checks. Workers can also test the
-    finished feature end to end with cURL. Anything that needs a decision comes back to you.
+    Slack sends me requests. I answer what I can from the threads and your code, and hand real work to workers on your
+    computer, which can run side by side. By default they plan, write the code on a branch and get both reviewed by a
+    second AI. Where you allow it, they merge, and where that deploys to dev and they have access, they check the
+    change. Anything that needs a decision comes back to you.
   </SectionHead>
   <div class="dd-jr">
     <Journey last={LAST} rows={CAPTIONS.length} near={SCRAPS}>
