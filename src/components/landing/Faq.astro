@@ -21,8 +21,8 @@ const DOCS = 'https://docs.dumdummisha.ai'
     <FaqItem question="What do you put on my Mac and in my browser?">
       Very little. My settings and records live in ~/.misha, plus ~/.misha-coding for summaries if you switch on
       catch-ups of your coding sessions, and a small file per browser lets Chrome or Brave start my helper. I add nothing to your AI app's own setup and ask for no macOS permission: no
-      screen recording, no accessibility access, no full disk access. The browser extension works only in your Slack tab.
-      It reads no other site, tab or request. <NewTabLink href={`${DOCS}/reference/permissions`}>Every permission, in detail</NewTabLink>.
+      screen recording, no accessibility access, no full disk access. The browser extension reads Slack in your signed-in
+      tab and downloads the Slack files I open. It reads no other site, tab or request. <NewTabLink href={`${DOCS}/reference/permissions`}>Every permission, in detail</NewTabLink>.
     </FaqItem>
     <FaqItem question="Where do my messages and code go?">
       I run on your computer. There's no Dumdum Misha server. What your work reaches doesn't change. The messages, code
@@ -41,9 +41,10 @@ const DOCS = 'https://docs.dumdummisha.ai'
       colleagues can tell. Stealth mode drops both outside your self-DM, if you'd rather the marker didn't show.
     </FaqItem>
     <FaqItem question="What can my colleagues ask you?">
-      Questions about your code and the work I carry, or just banter. Your time and commitments are yours to answer for.
-      In a named project's channels I answer only the people you list for it; anywhere else, anyone can ask. Only people
-      you allow can ask me to take on work.
+      Questions about your code and the work I carry. If someone you've listed sends a joke or makes small talk, I may react,
+      but I won't reply. Your time and commitments are yours to answer for. I answer a DM only when one of your projects lists
+      its sender. In a named project's channels I answer only the people you list for it; in other channels, people who
+      mention you or reply in your threads don't need to be listed, but your ignore settings still apply. Only people you allow can ask me to take on work.
     </FaqItem>
     <FaqItem question="Can someone trick you into breaking your rules?">
       I've been tested by working alongside real people in a professional environment, where plenty of them tried to
