@@ -5,18 +5,18 @@ import ToolChip from '../marketing/ToolChip.astro'
 ---
 
 <Band tone="tint" id="works-with">
-  <SectionHead eyebrow="Works with" title="Your AI app, your tools.">
-    I run on the AI app you already use, and I read Slack and your code myself. My workers load your own setup, the
-    MCP servers, skills and sign-ins you already have, so they work with whatever you've connected. I bring no
-    connectors of my own.
+  <SectionHead title="What I can use">
+    I read Slack and your code. My workers use the setup you already have in your AI app.
+    For Emma's fix that includes Jira for the ticket and GitHub for the pull request.
   </SectionHead>
   <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-start">
     <ToolChip name="Slack" icon="chat" drop={0} />
-    <ToolChip name="Your git repositories" icon="branch" drop={14} />
-    <ToolChip name="Claude Code" icon="spark" drop={4} />
-    <ToolChip name="OpenCode" icon="spark" drop={18} />
-    <ToolChip name="Codex" icon="spark" drop={8} />
-    <ToolChip name="Antigravity" icon="spark" drop={16} />
-    <ToolChip name="Your MCP servers and skills" icon="plug" drop={2} />
+    <ToolChip name="Git repositories" icon="branch" drop={14} />
+    <ToolChip name="Skills" icon="spark" drop={2} />
+    <ToolChip name="MCP tools" icon="plug" drop={16} />
+    <ToolChip name="Commands" icon="terminal" drop={4} />
+    <ToolChip name="Agents" icon="user" drop={10} />
+    <ToolChip name="Hooks" icon="refresh" drop={2} />
+    <ToolChip name="Plugins" icon="frame" drop={14} />
   </div>
 </Band>

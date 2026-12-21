@@ -5,6 +5,7 @@ interface Props {
   variant?: 'default' | 'done' | 'eyes' | 'question'
   size: number
   isLabelled?: boolean
+  looksUp?: boolean
   // Seasonal: the hero wears it over the holidays. The hat reaches past the face's box, so the svg lets it overflow.
   hasSantaHat?: boolean
 }
@@ -16,7 +17,7 @@ const NAMES = {
   question: 'Misha, with a question',
 } as const
 
-const { variant = 'default', size, isLabelled = false, hasSantaHat = false } = Astro.props
+const { variant = 'default', size, isLabelled = false, hasSantaHat = false, looksUp = false } = Astro.props
 const label = isLabelled ? NAMES[variant] : undefined
 const line = { fill: 'none', stroke: '#1f1b16', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const
 ---
@@ -48,7 +49,7 @@ const line = { fill: 'none', stroke: '#1f1b16', 'stroke-width': 3, 'stroke-linec
       variant === 'question' && (
         <>
           <circle cx="24" cy="30" r="9.5" fill="#ffffff" stroke="#1f1b16" stroke-width="2.5" />
-          <circle cx="22.2" cy="33" r="4" fill="#1f1b16" />
+          <circle cx={looksUp ? 27 : 22.2} cy={looksUp ? 27 : 33} r="4" fill="#1f1b16" />
           <circle cx="45" cy="31" r="6.5" fill="#ffffff" stroke="#1f1b16" stroke-width="2.5" />
           <circle cx="46.6" cy="29.2" r="2.8" fill="#1f1b16" />
           <path d="M16 17 Q23 11.5 31 15.5" {...line} stroke-width="2.6" />

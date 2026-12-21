@@ -12,7 +12,6 @@ const COLUMNS = [
     links: [
       { href: '#does', label: 'What I do' },
       { href: '#how', label: 'How it works' },
-      { href: '#teams', label: 'For teams' },
       { href: '#faq', label: 'FAQ' },
     ],
   },
@@ -32,8 +31,8 @@ const COLUMNS = [
 // What the landing page downloads, in kilobytes of 1,000 bytes: the files headless Chromium fetched for the whole page
 // from the static build, plus the icon and manifest, with the text files compressed with brotli at quality 5 and
 // headers not counted. Measure again when the fonts or the page change.
-const PAGE_KB = 114
-const FONTS_KB = 92
+const PAGE_KB = 146
+const FONTS_KB = 113
 ---
 
 <footer class="dd-footer">
@@ -42,8 +41,12 @@ const FONTS_KB = 92
       <Brand />
       <p class="dd-muted" style="margin-top:12px;max-width:260px">Dumber than you, helpful enough.</p>
       <p class="dd-note dd-footer__weight">
-        No JavaScript, no cookies, no trackers. The whole page is {PAGE_KB}&nbsp;KB, and {FONTS_KB}&nbsp;KB of that is
-        fonts, because I wanted to look nice.
+        No JavaScript, no cookies, no trackers. The whole page is about {PAGE_KB}&nbsp;KB compressed.
+        I spent {FONTS_KB}&nbsp;KB on fonts because I wanted to look nice.
+      </p>
+      <p class="dd-note dd-footer__photo">
+        Avatar cropped from <NewTabLink href="https://commons.wikimedia.org/wiki/File:SMS_Strandb%C3%BChne_(Katermukke)_-_SMS_2018.jpg">Knöre's photo</NewTabLink>,{' '}
+        <NewTabLink href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</NewTabLink>.
       </p>
     </div>
     {
@@ -87,7 +90,7 @@ const FONTS_KB = 92
     margin-bottom: var(--space-4);
   }
 
-  .dd-footer__weight {
+  .dd-footer__weight, .dd-footer__photo {
     margin-top: var(--space-4);
     max-width: 260px;
   }
