@@ -2,15 +2,25 @@
 import Mascot from './Mascot.astro'
 ---
 
+<!-- The piece of Michal's soul: an ink shade with hollow white eyes and Misha's tooth, streaming down towards Misha. -->
 <div class="dd-soul" aria-hidden="true">
   <Mascot variant="question" size={76} looksUp />
-  <svg class="dd-ghost" viewBox="0 0 64 76" width="60" height="72" fill="var(--surface-200)" stroke="var(--ink)"
-    stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 64V29C7 16 15 9 31 9S56 17 56 31V64Q52 55 44 62T31 62T19 62T7 64Z" />
-    <path d="M15 30Q22 21 29 30M39 31Q45 24 50 31" fill="none" />
-    <rect x="28" y="46" width="5.2" height="5.4" rx="1.2" stroke-width="2" />
-    <path d="M19 41Q31 53 44 40" fill="none" />
-    <path d="M50 20C45 16 34 8 41 3Q46 0 50 6Q55 0 60 3C67 8 55 16 50 20Z" fill="var(--misha)" stroke-width="2" />
+  <svg class="dd-shade" viewBox="0 0 104 64" width="104" height="64" fill="var(--ink)">
+    <path
+      d="M10 24C13 14 24 10 33 13C40 15 45 19 52 19C62 19 68 12 78 10C86 8 92 11 96 8C92 16 84 18 76 20C70 22 66 25 60 28C70 28 78 31 88 30C94 30 98 28 102 26C98 34 90 38 80 38C72 38 66 37 58 38C66 42 72 48 80 50C86 52 90 51 94 54C86 58 76 56 68 52C60 48 54 46 48 46C42 50 34 52 26 51C14 50 8 42 8 33C8 29 9 26 10 24Z"
+    />
+    <path d="M62 8C68 5 74 5 80 2C76 7 70 9 64 10Z" />
+    <path d="M72 44C78 44 84 46 90 44C86 48 80 49 74 47Z" />
+    <path d="M84 60C88 60 92 62 96 61C93 64 89 64 85 62Z" />
+    <circle cx="55" cy="9" r="1.8" />
+    <circle cx="99" cy="17" r="1.5" />
+    <circle cx="98" cy="44" r="2" />
+    <circle cx="50" cy="57" r="1.6" />
+    <g fill="var(--on-ink)">
+      <ellipse cx="19" cy="31" rx="3.6" ry="6.2" transform="rotate(-14 19 31)" />
+      <ellipse cx="32" cy="30" rx="3.4" ry="5.8" transform="rotate(-14 32 30)" />
+      <rect x="23" y="42" width="4" height="4.5" rx="1" />
+    </g>
   </svg>
 </div>
 
@@ -21,13 +31,13 @@ import Mascot from './Mascot.astro'
     flex-shrink: 0;
   }
 
-  .dd-ghost {
-    margin: 0 0 44px -12px;
-    rotate: var(--tilt-4);
+  .dd-shade {
+    margin: 0 0 40px -6px;
+    rotate: -10deg;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .dd-ghost {
+    .dd-shade {
       animation: float-soul 4s ease-in-out infinite alternate;
     }
 
