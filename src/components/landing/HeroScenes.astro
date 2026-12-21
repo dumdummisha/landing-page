@@ -105,7 +105,7 @@ if (SCENES.length !== 3) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dd-sc:is(:hover, :focus-within) {
+  .dd-sc:focus-within {
     --play: paused;
   }
 
@@ -260,14 +260,14 @@ if (SCENES.length !== 3) {
     animation-name: dd-sc-more;
   }
 
-  /* Show a paused reply without restarting its clock: removing the animation here would desync it from the tabs. */
-  .dd-sc:is(:hover, :focus-within) :is(.dd-sc__react, .dd-sc__said, .dd-sc__more) {
+  /* Show the full reply on keyboard focus without restarting the scene clock. */
+  .dd-sc:focus-within :is(.dd-sc__react, .dd-sc__said, .dd-sc__more) {
     opacity: 1 !important;
     scale: 1 !important;
     translate: none !important;
   }
 
-  .dd-sc:is(:hover, :focus-within) .dd-sc__typing {
+  .dd-sc:focus-within .dd-sc__typing {
     visibility: hidden;
   }
 
