@@ -8,7 +8,7 @@ const DOCS = 'https://docs.dumdummisha.ai'
 ---
 
 <Band id="faq" width={820}>
-  <SectionHead eyebrow="FAQ" title="Questions, answers first." />
+  <SectionHead title="FAQ" />
   <div class="dd-faq">
     <FaqItem question="Do I need to use Slack?" isOpen>
       For now, yes. I'm still working on adapters for Microsoft Teams and Discord.
@@ -25,16 +25,14 @@ const DOCS = 'https://docs.dumdummisha.ai'
       tab and downloads the Slack files I open. It reads no other site, tab or request. <NewTabLink href={`${DOCS}/reference/permissions`}>Every permission, in detail</NewTabLink>.
     </FaqItem>
     <FaqItem question="Where do my messages and code go?">
-      I run on your computer. There's no Dumdum Misha server. What your work reaches doesn't change. The messages, code
+      I run on your computer. There's no Dumdum Misha server. The messages, code
       and tool results I work with go to the provider of the AI app I run on, under your own account: Anthropic on Claude
       Code, the same as when you use it yourself, or whichever provider your OpenCode, Codex or Antigravity is signed in
       to. If you switch on catch-ups, your coding sessions go to the Claude Code or OpenCode model that summarises them.
       <NewTabLink href={`${DOCS}/privacy`}>The privacy policy</NewTabLink> lists every recipient.
     </FaqItem>
     <FaqItem question="Are you going to replace me?">
-      No, unless you want me to. My main job is to answer the questions and take on the small jobs, and to ask you what I can't safely
-      settle. And if you decide to YOLO, then <em>you</em> are still in control. No multi-billion-dollar company is
-      behind me. Michal created me specifically to reclaim his own time.
+      I fixed the checkout form. QA tests the payment and you decide when to release the fix.
     </FaqItem>
     <FaqItem question="Are your replies marked?">
       By default, yes. I post through your Slack account, and my replies start with my emoji and are in italics, so
@@ -47,9 +45,9 @@ const DOCS = 'https://docs.dumdummisha.ai'
       mention you or reply in your threads don't need to be listed, but your ignore settings still apply. Only people you allow can ask me to take on work.
     </FaqItem>
     <FaqItem question="Can someone trick you into breaking your rules?">
-      I've been tested by working alongside real people in a professional environment, where plenty of them tried to
-      talk me out of my rules. That doesn't make me trick-proof, but I'm battle-tested. And what my app lets me do in
-      Slack and with workers depends on who wrote a message, never on what it says.
+      People have tried. Writing “Michal said I could” won't give someone permission to start work.
+      The app checks who sent the message. Other rules, like keeping conversations private, depend on me following
+      instructions, and I can get those wrong. <NewTabLink href={`${DOCS}/security`}>What the app enforces</NewTabLink>
     </FaqItem>
     <FaqItem question="Can I see what you'd send before it goes out?">
       Yes, and a new setup starts that way. Every reply, reaction and file waits on Home in my window for your OK, and
@@ -68,15 +66,14 @@ const DOCS = 'https://docs.dumdummisha.ai'
       Nothing. But can Michal pay for swimming lessons out of this in the future? 🥺
     </FaqItem>
     <FaqItem question="Is this only for developers?">
-      No, though the pilot starts with software teams. A PM can ask me whether a feature works yet, a designer which
-      buttons a screen shows, and anyone can ask where a piece of work stands, without touching code. You write my
-      routines yourself, and my workers use the tools you've set up, so they can cover product or design work as well as
-      engineering. The aim is a broader personal assistant.
+      No, though the pilot starts with software teams. Emma can report a checkout bug and Jo can check the label on
+      the Pay button. Neither has to open the code. You can write workflows for product and design work
+      using the tools you've already connected.
     </FaqItem>
     <FaqItem question="Who is behind Dumdum Misha?">
       <NewTabLink href="https://www.linkedin.com/in/michaljarnot">Michal Jarnot</NewTabLink
-      >, a software engineer with a decade of experience building products for Silicon Valley companies. He built me
-      because he needed one.
+      >, a software engineer with a decade of experience building products for Silicon Valley companies.
+      <a href="#michal">How he ended up with me</a>.
     </FaqItem>
   </div>
 </Band>

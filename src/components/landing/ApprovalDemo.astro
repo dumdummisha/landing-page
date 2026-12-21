@@ -1,0 +1,349 @@
+---
+import NewTabLink from '../actions/NewTabLink.astro'
+import Band from '../band/Band.astro'
+import SectionHead from '../band/SectionHead.astro'
+import Chat from '../chat/Chat.astro'
+import CloneMark from '../chat/CloneMark.astro'
+import Message from '../chat/Message.astro'
+import Icon from '../Icon.astro'
+import Mascot from '../mascot/Mascot.astro'
+import Scribble from '../quirks/Scribble.astro'
+import StatusPill from '../status/StatusPill.astro'
+import { CHANNEL, REPORT, WORK } from './checkout'
+import EmmaAsks from './EmmaAsks.astro'
+---
+
+<Band id="how" tone="tint">
+  <form class="dd-demo dd-grid2" aria-label="Try Michal's checkout workflow" aria-live="polite" autocomplete="off">
+    <div class="dd-slack">
+      <SectionHead eyebrow="Interactive demo · Nothing goes to Slack" title="How it works">
+        The shop is fictional. The workflow comes from Michal's own projects. Try it on Emma's bug,
+        then <NewTabLink href="https://docs.dumdummisha.ai/use/make-it-yours">write your own</NewTabLink>
+        or <a href="#michal">build one with Michal</a>.
+      </SectionHead>
+      <Chat title={CHANNEL}>
+        <EmmaAsks />
+        <div class="dd-sent">
+          <Message initials="YOU" name="You" time="10:04" isInThread>
+            <div class="dd-m__t"><CloneMark /><em>{REPORT}</em></div>
+          </Message>
+        </div>
+      </Chat>
+    </div>
+    <div class="dd-mac__bar dd-yellow">
+      <Mascot size={36} />
+      <strong>Misha on your Mac</strong>
+      <button type="reset"><Icon name="refresh" /> Start over</button>
+    </div>
+    <div class="dd-panel dd-start">
+      <StatusPill icon="clock" tone="wait" label="Waiting for your OK" />
+      <h3 class="heading-3">Start work for Emma?</h3>
+      <p>
+        I'll start a coordinator in your AI app. It'll send two AI workers to investigate.
+        You've allowed them to take a fix as far as the test site.
+      </p>
+      <fieldset class="dd-actions">
+        <legend class="dd-vh">Start the coordinator?</legend>
+        <label><input class="dd-vh" type="radio" name="work" value="start" />Start work</label>
+        <label><input class="dd-vh" type="radio" name="work" value="decline" />Decline</label>
+      </fieldset>
+    </div>
+    <div class="dd-annotation">
+      <Scribble class="dd-prompt">
+        Go on, give me a job.
+        <svg slot="arrow" viewBox="0 0 94 52" width="94" height="52" aria-hidden="true">
+          <path d="M92 32Q41 54 6 6M28 10L5 5 6 27" />
+        </svg>
+      </Scribble>
+    </div>
+    <div class="dd-panel dd-stopped">
+      <StatusPill icon="pause" tone="neutral" label="Declined" />
+      <h3 class="heading-3">I left the code alone.</h3>
+      <p>No worker started. Emma's question is still in Slack for you to answer.</p>
+    </div>
+    {
+      WORK.map((step, index) => (
+        <div class="dd-step">
+          <div class="dd-panel">
+            <p class="dd-eyebrow">Step {index + 1} of {WORK.length}</p>
+            <h3 class="heading-3">{step.role}</h3>
+            <p>{step.finding}</p>
+          </div>
+          <div class="dd-outcome">
+            <p class="dd-eyebrow">{step.artifact}</p>
+            <dl>
+              {step.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <StatusPill icon="check" tone="ok" label={step.result} />
+          </div>
+          <div class="dd-move">
+            <label>
+              <input class="dd-vh" type="checkbox" />
+              <span class="dd-forward">{index === WORK.length - 1 ? 'Review my reply' : 'Next step'}</span>
+              <span class="dd-back">Back</span>
+              <Icon name="arrow" />
+            </label>
+          </div>
+        </div>
+      ))
+    }
+    <div class="dd-panel dd-review">
+      <StatusPill icon="clock" tone="wait" label="Waiting for your OK" />
+      <h3 class="heading-3">Send this to Emma?</h3>
+      <p><CloneMark /><em>{REPORT}</em></p>
+      <fieldset class="dd-actions">
+        <legend class="dd-vh">Post in Emma's thread?</legend>
+        <label><input class="dd-vh" type="radio" name="reply" value="send" />Send reply</label>
+        <label><input class="dd-vh" type="radio" name="reply" value="decline" />Decline</label>
+      </fieldset>
+    </div>
+    <div class="dd-panel dd-posted">
+      <StatusPill icon="check" tone="ok" label="Sent" />
+      <h3 class="heading-3">Emma got my reply.</h3>
+      <p>She can pass SHOP-142 straight to QA.</p>
+    </div>
+    <div class="dd-panel dd-held">
+      <StatusPill icon="pause" tone="neutral" label="Reply declined" />
+      <h3 class="heading-3">I'll let you tell her.</h3>
+      <p>The fix is still on the test site. I didn't post anything in Emma's thread.</p>
+    </div>
+  </form>
+</Band>
+
+<style>
+  .dd-demo {
+    --pad: var(--space-4);
+    grid-template-areas:
+      "thread bar"
+      "thread body"
+      "thread output"
+      "thread actions"
+      "thread hint";
+    /* A tall thread can grow the space below the controls, never the controls themselves. */
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: 0 var(--space-7);
+  }
+
+  .dd-slack {
+    grid-area: thread;
+  }
+
+  .dd-slack :global(.dd-section__head) {
+    margin-bottom: var(--space-6);
+  }
+
+  .dd-annotation {
+    grid-area: hint;
+    margin-top: var(--space-2);
+    /* The hand note and arrow need 296px together. Give up the indent before wrapping. */
+    margin-left: clamp(0px, 100% - 296px, var(--space-8));
+  }
+
+  .dd-annotation :global(.dd-prompt) {
+    flex-direction: row-reverse;
+  }
+
+  .dd-mac__bar, button, .dd-actions, label, dl div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .dd-mac__bar {
+    grid-area: bar;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  button {
+    cursor: pointer;
+    min-height: 44px;
+    gap: var(--space-1);
+    font: 600 14px/18px var(--font-sans);
+    margin-left: auto;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+  }
+
+  button:hover, .dd-move:has(:checked) label:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dd-panel, .dd-move {
+    background: var(--surface-200);
+    padding: var(--pad);
+  }
+
+  .dd-panel {
+    grid-area: body;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .dd-demo > .dd-panel {
+    grid-row-end: actions-end;
+    align-self: start;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    position: relative;
+    min-height: 44px;
+    cursor: pointer;
+    padding: 12px 20px;
+    color: var(--on-ink);
+    background: var(--ink);
+    font: 600 16px/20px var(--font-sans);
+  }
+
+  .dd-actions {
+    flex-wrap: wrap;
+  }
+
+  .dd-actions label:last-child {
+    color: var(--ink);
+    background: var(--surface-300);
+  }
+
+  .dd-actions label:hover, .dd-move label:hover {
+    color: var(--ink);
+    background: var(--misha-deep);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Stack the steps in the same grid cells so Next stays put even as the copy changes. */
+  .dd-step {
+    display: contents;
+  }
+
+  .dd-outcome {
+    grid-area: output;
+    border: var(--pad) solid var(--surface-200);
+    border-top: 0;
+    padding: var(--space-3);
+    background: var(--surface-300);
+  }
+
+  .dd-move {
+    grid-area: actions;
+    padding-top: 0;
+  }
+
+  .dd-move label {
+    width: fit-content;
+  }
+
+  dl {
+    margin: var(--space-4) 0;
+  }
+
+  dl div {
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  dl div:last-child {
+    border-top: 2px solid currentColor;
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    font: 500 14px/22px var(--font-mono);
+  }
+
+  /* The first unchecked step is current. Its predecessor's checkbox doubles as Back. */
+  .dd-step:has(:checked),
+  .dd-step:not(:has(:checked)) ~ .dd-step {
+    visibility: hidden;
+    --reveal: none;
+  }
+
+  .dd-step:has(:checked):not(:has(+ .dd-step :checked)) .dd-move {
+    visibility: visible;
+    grid-area: body;
+    place-self: start end;
+    z-index: 1;
+    background: transparent;
+    padding: 0;
+    /* Centre the 44px Back target on the step counter. */
+    margin: calc(var(--pad) - var(--space-3)) var(--pad) 0;
+  }
+
+  .dd-move:has(:checked) label {
+    flex-direction: row-reverse;
+    background: transparent;
+    color: var(--link);
+    padding: 0;
+  }
+
+  .dd-move:has(:checked) :global(svg) {
+    rotate: 180deg;
+  }
+
+  /* Only the last Next opens the draft. Sending it is a separate decision. */
+  .dd-demo:has([name="work"]:checked) :is(.dd-start, .dd-annotation),
+  .dd-demo:not(:has([name="work"][value="decline"]:checked)) .dd-stopped,
+  .dd-demo:not(:has([value="start"]:checked)) .dd-step,
+  .dd-move:has(:checked) .dd-forward,
+  .dd-move:not(:has(:checked)) .dd-back,
+  .dd-step:not(:has(:checked)) ~ .dd-review,
+  .dd-demo:not(:has(.dd-step input:not(:checked))) :is(.dd-step > .dd-panel, .dd-outcome),
+  .dd-demo:has([name="reply"]:checked) :is(.dd-step, .dd-review),
+  .dd-demo:not(:has([value="send"]:checked)) :is(.dd-posted, .dd-sent),
+  .dd-demo:not(:has([name="reply"][value="decline"]:checked)) .dd-held {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dd-demo {
+      --reveal: appear 0.25s ease-out;
+    }
+
+    .dd-sent, .dd-panel, .dd-outcome {
+      animation: var(--reveal);
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dd-demo {
+      grid-template-areas: "thread" "bar" "body" "output" "actions";
+      grid-template-rows: auto;
+      gap: 0;
+    }
+
+    .dd-slack {
+      margin-bottom: var(--space-4);
+    }
+
+    .dd-annotation {
+      display: none;
+    }
+
+    .dd-mac__bar {
+      padding-inline: var(--space-2);
+      font-size: 14px;
+    }
+  }
+</style>

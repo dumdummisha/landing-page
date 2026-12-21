@@ -20,3 +20,19 @@ The Dumdum Misha name, the mascot and the app icon are brand artwork. The
 image files listed in artwork.json are included so this site and repository can
 show them; they are not licensed under the Apache License, and they are not
 licensed for reuse as a brand or to identify another product or service.
+
+The logos in public/apps identify the AI apps Misha works with. They belong
+to their respective owners and are not covered by this repository's licence.
+
+  claude.svg       Anthropic, https://claude.com/icon.svg
+  opencode.svg     OpenCode, https://opencode.ai/brand (transparent dark wordmark)
+  codex.svg        OpenAI, https://openai.com/brand/ (Codex white lockup)
+  antigravity.svg  Google, https://antigravity.google/press/ (full color reverse lockup)
+
+Emma's avatar
+
+public/emma-wong.jpg is a square crop, resized from “SMS Strandbühne
+(Katermukke) - SMS 2018” by Knöre on Wikimedia Commons. The original and
+this adaptation are licensed under CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:SMS_Strandb%C3%BChne_(Katermukke)_-_SMS_2018.jpg
+https://creativecommons.org/licenses/by-sa/4.0/

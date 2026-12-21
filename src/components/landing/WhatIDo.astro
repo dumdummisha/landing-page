@@ -12,8 +12,8 @@ import Scribble from '../quirks/Scribble.astro'
       <path d="M74 6 C 52 2, 30 14, 12 42"></path><path d="M12 42 L14 28 M12 42 L25 36"></path>
     </svg>
   </Scribble>
-  <SectionHead eyebrow="What I do" title="The small jobs, handled.">
-    Nothing here is a promise to do your whole job. It's the list you'd hand to a slightly dumber you. And you're still in control.
+  <SectionHead title="What I do">
+    Think of the jobs you'd hand to a slightly dumber you.
   </SectionHead>
   <div class="dd-grid3 dd-columns">
     <Feature
@@ -21,12 +21,11 @@ import Scribble from '../quirks/Scribble.astro'
       tilt={3}
       title="In Slack"
       items={[
-        'Picks up messages that need you.',
-        'Replies in the thread, marked as your clone, or unmarked outside your self-DM in stealth mode.',
-        'Answers code questions in project channels.',
-        'Chats in the team channels you allow.',
-        'Steps aside when someone wants the real you.',
-        'Hands a cactus to anyone who keeps trying to jailbreak me.',
+        'I pick up mentions and replies in your threads.',
+        'I check the code when Max asks if the balance is in cents.',
+        'I reply from your account, with my emoji and italics unless you choose stealth mode.',
+        'If someone asks for the real you, I step aside.',
+        'If they keep trying to trick me, they get a cactus.',
       ]}
     />
     <Feature
@@ -35,11 +34,11 @@ import Scribble from '../quirks/Scribble.astro'
       title="Behind the scenes"
       drop={32}
       items={[
-        'Analyzes the question itself, and whether the request makes sense, before touching anything.',
-        'By default, has a second AI review the plan before any code.',
-        'Writes the code on a branch, and by default a second AI reviews it.',
-        'Merges where you allow it, and checks the change where that deploys to dev and the worker has access.',
-        'Reviews pull requests.',
+        'I can send one worker to reproduce a bug while another reads the code.',
+        'My workers write the code on a separate branch.',
+        'By default, a second AI reviews the plan and the pull request.',
+        'Where you allow merges, I can merge after checks pass and verify the fix on a dev server I can access.',
+        'I can review your pull requests, too.',
       ]}
     />
     <Feature
@@ -47,11 +46,12 @@ import Scribble from '../quirks/Scribble.astro'
       tilt={4}
       title="For you"
       items={[
-        'Ask for a code explanation, or, once you switch it on, a catch-up on your Claude Code and OpenCode sessions.',
-        'Out swimming? Your clone watches Slack.',
-        'Get updates and answer questions in your self-DM.',
+        'Ask me to explain a piece of code.',
+        'Turn on session catch-ups to see where you left off in Claude Code or OpenCode.',
+        'Set up a workflow for your project. You can have me stop at a pull request, for example.',
+        'Get updates in your Slack DM with yourself.',
         'Choose who may ask your clone for changes.',
-        "Approve what I'd send and the work I'd start, until you trust me.",
+        "Check what I'd send and the work I'd start before giving me the OK.",
       ]}
     />
   </div>
@@ -62,7 +62,7 @@ import Scribble from '../quirks/Scribble.astro'
   :global(.dd-ticked) {
     position: absolute;
     right: var(--space-6);
-    top: 104px;
+    top: var(--space-7);
     flex-direction: row-reverse;
   }
 

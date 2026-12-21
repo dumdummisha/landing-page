@@ -48,13 +48,21 @@ const { links } = Astro.props
     gap: var(--space-4);
   }
 
-  @media (max-width: 760px) {
+  /* The full set of links wraps above the single-column hero breakpoint on portrait tablets. */
+  @media (max-width: 860px) {
     .dd-nav {
       padding: var(--space-5) var(--space-4);
     }
 
     .dd-nav__links {
       display: none;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .dd-nav {
+      gap: var(--space-1);
+      padding-inline: var(--space-3);
     }
   }
 </style>

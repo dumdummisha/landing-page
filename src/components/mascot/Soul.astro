@@ -1,0 +1,40 @@
+---
+import Mascot from './Mascot.astro'
+---
+
+<div class="dd-soul" aria-hidden="true">
+  <Mascot variant="question" size={76} looksUp />
+  <svg class="dd-ghost" viewBox="0 0 64 76" width="60" height="72" fill="var(--surface-200)" stroke="var(--ink)"
+    stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 64V29C7 16 15 9 31 9S56 17 56 31V64Q52 55 44 62T31 62T19 62T7 64Z" />
+    <path d="M15 30Q22 21 29 30M39 31Q45 24 50 31" fill="none" />
+    <rect x="28" y="46" width="5.2" height="5.4" rx="1.2" stroke-width="2" />
+    <path d="M19 41Q31 53 44 40" fill="none" />
+    <path d="M50 20C45 16 34 8 41 3Q46 0 50 6Q55 0 60 3C67 8 55 16 50 20Z" fill="var(--misha)" stroke-width="2" />
+  </svg>
+</div>
+
+<style>
+  .dd-soul {
+    display: flex;
+    align-items: end;
+    flex-shrink: 0;
+  }
+
+  .dd-ghost {
+    margin: 0 0 44px -12px;
+    rotate: var(--tilt-4);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dd-ghost {
+      animation: float-soul 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes float-soul {
+      from { transform: translate(-8%, 2%) rotate(-5deg); }
+      45% { transform: translate(1%, -15%) rotate(3deg); }
+      to { transform: translate(14%, -4%) rotate(8deg); }
+    }
+  }
+</style>
