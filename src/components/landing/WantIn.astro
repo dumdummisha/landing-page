@@ -2,6 +2,7 @@
 import Button from '../actions/Button.astro'
 import NewTabLink from '../actions/NewTabLink.astro'
 import Mascot from '../mascot/Mascot.astro'
+import BrowserLink from './BrowserLink.astro'
 import InviteButton from './InviteButton.astro'
 ---
 
@@ -9,7 +10,7 @@ import InviteButton from './InviteButton.astro'
   <div class="dd-wrap">
     <h2 class="display-xl">Want in?</h2>
     <p class="body-l dd-want__note">
-      The pilot is invite-only. Misha needs a Mac with Apple silicon and Chrome or Brave with the Misha Browser extension.
+      The pilot is invite-only. Misha needs a Mac with Apple silicon and Chrome or Brave with the <BrowserLink />.
     </p>
     <div class="dd-want__cta">
       <InviteButton size="lg" />
@@ -24,7 +25,7 @@ import InviteButton from './InviteButton.astro'
     </div>
     <div class="dd-want__links">
       <NewTabLink href="https://docs.dumdummisha.ai/start/try">Read the docs first</NewTabLink>
-      <NewTabLink href="https://github.com/dumdummisha/desktop-downloads/releases/latest"
+      <NewTabLink href="https://docs.dumdummisha.ai/start/get-started#download"
         >Download for Mac (Apple silicon)</NewTabLink
       >
     </div>
