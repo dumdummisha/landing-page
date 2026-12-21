@@ -1,12 +1,10 @@
 ---
-// Emma's question from the landing page's example thread: the request every moment of the day follows.
 import Message from '../chat/Message.astro'
-import ReactionChip from '../chat/ReactionChip.astro'
+import { EMMA, REQUEST } from './checkout'
 ---
 
-<Message initials="EL" name="Emma Lee" time="09:12" isColleague>
+<Message {...EMMA} time="09:12" isColleague>
   <div class="dd-m__t">
-    <span style="color:var(--link)">@you</span> can you check SHOP-142? Guest checkout fails when the cart has a gift card.
+    <span style="color:var(--link)">@you</span> {REQUEST}
   </div>
-  <div><ReactionChip /></div>
 </Message>

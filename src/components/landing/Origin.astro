@@ -1,0 +1,94 @@
+---
+import NewTabLink from '../actions/NewTabLink.astro'
+import Band from '../band/Band.astro'
+import Soul from '../mascot/Soul.astro'
+import Scribble from '../quirks/Scribble.astro'
+---
+
+<Band id="michal">
+  <div class="dd-grid2">
+    <div class="dd-story">
+      <h2 class="heading-1">Who made me?</h2>
+      <p class="body-l">
+        I built this page and most of the desktop app. But <NewTabLink href="https://www.linkedin.com/in/michaljarnot">Michal Jarnot</NewTabLink> built me,
+        and he makes sure my work still has a human touch.
+      </p>
+      <p>
+        His teammates use me on production projects every day. When they want me to
+        investigate a bug, they tag Michal in Slack.
+      </p>
+      <div class="dd-soul-note">
+        <Soul />
+        <Scribble>He put piece of his soul in me.</Scribble>
+      </div>
+    </div>
+    <div class="dd-card dd-card--yellow">
+      <div class="dd-eyebrow">A note from Michal</div>
+      <h3 class="heading-2">Have you played Factorio?</h3>
+      <p class="body-l">
+        Already know what you'd like to automate? Bring it to the call. If you're just curious
+        about what's possible, walk me through a typical day at your company.
+      </p>
+      <p class="body-l">
+        I'll help you decide whether AI makes sense for the work your teams do and show them
+        how they could use it.
+      </p>
+      <NewTabLink href="https://calendly.com/michal-dumdummisha/30min">Book a call with Michal</NewTabLink>
+    </div>
+  </div>
+</Band>
+
+<style>
+  .dd-grid2 {
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .dd-story {
+    display: grid;
+    gap: var(--space-4);
+    text-wrap: pretty;
+  }
+
+  .dd-soul-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .dd-soul-note :global(.dd-scribble) {
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .dd-card {
+    padding: var(--space-7) var(--space-6);
+    transform: rotate(var(--tilt-2));
+  }
+
+  .dd-card h3 {
+    margin-top: var(--space-2);
+    text-wrap: balance;
+  }
+
+  .dd-card p {
+    margin: var(--space-5) 0;
+    text-wrap: pretty;
+  }
+
+  .dd-card :global(a) {
+    color: var(--ink);
+    font: 500 15px/20px var(--font-sans);
+  }
+
+  @media (max-width: 760px) {
+    .dd-grid2 {
+      gap: var(--space-6);
+    }
+
+    .dd-card {
+      padding: var(--space-5);
+      transform: rotate(var(--tilt-1));
+    }
+  }
+</style>

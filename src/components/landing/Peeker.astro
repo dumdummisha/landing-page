@@ -1,0 +1,112 @@
+---
+import Mascot from '../mascot/Mascot.astro'
+import Scribble from '../quirks/Scribble.astro'
+---
+
+<div class="dd-peeper">
+  <Scribble>
+    hi. I built this page.
+    <svg slot="arrow" viewBox="0 0 74 42" width="64" height="36" aria-hidden="true">
+      <path d="M2 16Q32 -12 66 23M50 23L68 25 64 8" />
+    </svg>
+  </Scribble>
+  <div class="dd-head">
+    <Mascot size={162} hasSantaHat isLabelled />
+  </div>
+  <svg class="dd-hands" viewBox="0 0 180 32" aria-hidden="true">
+    <g fill="var(--misha)" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">
+      <path d="M16 20C12 0 57 -2 58 16C60 27 52 28 45 26Q39 32 31 27Q17 31 16 20ZM31 27L30 21M45 26V20" />
+      <path d="M124 17C125 1 165 0 167 18Q168 29 154 26Q148 31 140 27Q122 31 124 17ZM140 27V21M154 26L155 20" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .dd-peeper {
+    pointer-events: none;
+    grid-area: 1 / 1;
+    position: relative;
+    height: calc(var(--peek) + var(--space-4));
+  }
+
+  .dd-head, .dd-hands {
+    position: absolute;
+    right: var(--space-2);
+    bottom: 0;
+    width: var(--peek);
+  }
+
+  .dd-head {
+    translate: 0 15%;
+    transform-origin: 50% 80%;
+  }
+
+  .dd-head :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .dd-hands {
+    translate: 0 50%;
+    z-index: 1;
+  }
+
+  .dd-peeper :global(.dd-scribble) {
+    position: absolute;
+    right: calc(var(--peek) + var(--space-2));
+    /* Keep the note above the 44px tabs even when Misha shrinks on phones. */
+    bottom: max(calc(var(--peek) * 0.52), calc(44px + var(--space-5)));
+    white-space: nowrap;
+    font-size: min(6.6cqi, 28px);
+  }
+
+  .dd-peeper :global(.dd-scribble svg) {
+    width: min(13cqi, 64px);
+    height: auto;
+  }
+
+  /* A glance at the request, two finger taps while typing, a nod on the reply. All share the scene clock. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dd-head, .dd-hands path:first-child {
+      animation: peek var(--window) ease-in-out infinite;
+      animation-play-state: var(--play);
+    }
+
+    .dd-hands path:first-child {
+      animation-name: tap;
+    }
+
+    :global(.dd-sc:is(:hover, :focus-within)) .dd-head {
+      transform: none !important;
+    }
+
+    :global(.dd-sc:has(input:checked)) .dd-head,
+    :global(.dd-sc:has(input:checked)) .dd-hands path:first-child {
+      animation: none;
+    }
+
+    .dd-head {
+      transition: rotate 0.25s ease-out;
+    }
+
+    :global(.dd-sc:has(input[value="0"]:checked)) .dd-head { rotate: -8deg; }
+    :global(.dd-sc:has(input[value="1"]:checked)) .dd-head { rotate: 5deg; }
+    :global(.dd-sc:has(input[value="2"]:checked)) .dd-head { rotate: -4deg; }
+
+    @keyframes peek {
+      0%, 100% { transform: translateY(68%) rotate(9deg); }
+      5% { transform: translateY(-4%) rotate(-5deg); }
+      10% { transform: none; }
+      18%, 24% { transform: rotate(-9deg); }
+      28%, 35% { transform: none; }
+      31% { transform: translateY(5%); }
+      74%, 94% { transform: rotate(4deg); }
+    }
+
+    @keyframes tap {
+      15%, 19%, 23% { transform: none; }
+      17%, 21% { transform: translateY(-18%); }
+    }
+  }
+</style>

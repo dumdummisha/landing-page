@@ -1,8 +1,7 @@
 ---
 import Button from '../actions/Button.astro'
-import Mascot from '../mascot/Mascot.astro'
 import Nav from '../navigation/Nav.astro'
-import Scribble from '../quirks/Scribble.astro'
+import AiApps from './AiApps.astro'
 import HeroScenes from './HeroScenes.astro'
 import InviteButton from './InviteButton.astro'
 
@@ -21,7 +20,8 @@ const LINKS = [
       <div>
         <h1 class="display-xl">Dumber than you, helpful <span class="dd-mark">enough.</span></h1>
         <p class="body-l dd-hero__sub">
-          Your personal AI agent for the smaller tasks. It answers the questions and takes on the small jobs.
+          I'm Misha, your AI clone in Slack. Your team can ask how a feature works or report a bug.
+          I'll check the code, reply in the thread and help with a fix.
         </p>
         <div class="dd-hero__cta">
           <InviteButton size="lg" />
@@ -34,32 +34,22 @@ const LINKS = [
             >Book a call with Michal<span class="dd-vh"> (opens in a new tab)</span></Button
           >
         </div>
-        <p class="dd-hero__pilot">Invite-only pilot. Needs a Mac with Apple silicon, Chrome or Brave with the Misha Browser extension, and the AI app you already use: Claude Code, OpenCode, Codex or Antigravity. Any one is enough.</p>
+        <p class="dd-hero__pilot">Free, invite-only pilot. You'll need an Apple silicon Mac and Slack open in Chrome or Brave with the Misha Browser extension.</p>
       </div>
-      <div style="position:relative">
-        <HeroScenes />
-        <div class="dd-peek" style="transform:rotate(var(--tilt-4));right:-36px;bottom:-104px">
-          <Mascot size={150} isLabelled hasSantaHat />
-        </div>
-        <Scribble class="dd-hero__note">
-          hi. I built this page.
-          <svg slot="arrow" viewBox="0 0 80 56" width="64" height="44" aria-hidden="true">
-            <path d="M4 30 C 24 20, 44 38, 74 26"></path><path d="M74 26 L61 18 M74 26 L62 37"></path>
-          </svg>
-        </Scribble>
-      </div>
+      <HeroScenes />
     </div>
   </header>
+  <AiApps />
 </div>
 
 <style>
   .dd-hero {
-    padding: var(--space-7) 0 var(--space-10);
+    padding: var(--space-7) 0 var(--space-8);
   }
 
   .dd-hero__grid {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1.1fr minmax(0, 1fr);
     gap: var(--space-9);
     align-items: center;
   }
@@ -126,25 +116,30 @@ const LINKS = [
     background: var(--surface-200);
   }
 
-  /* The note points to the face; hide both at the same phone breakpoint. */
-  .dd-hero :global(.dd-hero__note) {
-    position: absolute;
-    right: 112px;
-    bottom: -96px;
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .dd-hero__grid {
+      gap: var(--space-6);
+    }
+
+    .dd-hero h1 {
+      font-size: 8.8vw;
+      line-height: 1;
+    }
   }
 
   @media (max-width: 760px) {
     .dd-hero {
+      padding-top: var(--space-5);
       padding-bottom: var(--space-7);
+    }
+
+    .dd-hero__cta {
+      margin-top: var(--space-5);
     }
 
     .dd-hero__grid {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
-    }
-
-    .dd-hero :global(.dd-hero__note) {
-      display: none;
+      gap: var(--space-4);
     }
   }
 </style>

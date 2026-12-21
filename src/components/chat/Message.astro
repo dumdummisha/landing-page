@@ -1,17 +1,20 @@
 ---
 interface Props {
   initials: string
+  avatar?: string
   name: string
   time: string
   isColleague?: boolean
   isInThread?: boolean
 }
 
-const { initials, name, time, isColleague = false, isInThread = false } = Astro.props
+const { initials, avatar, name, time, isColleague = false, isInThread = false } = Astro.props
 ---
 
 <div class:list={['dd-m', { 'dd-m--thread': isInThread }]}>
-  <div class:list={['dd-m__av', { 'dd-m__av--b': isColleague }]}>{initials}</div>
+  <div class:list={['dd-m__av', { 'dd-m__av--b': isColleague }]}>
+    {avatar ? <img src={avatar} alt="" width="36" height="36" /> : initials}
+  </div>
   <div>
     <div class="dd-m__h">{name}<time>{time}</time></div>
     <slot />

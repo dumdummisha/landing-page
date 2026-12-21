@@ -1,61 +1,51 @@
 ---
 // The hero's conversations: one thread per kind of person who asks, playing in turn without any script. Each scene
 // plays the ask, my eyes, "typing" and the reply inside its own window of the cycle, and the tab above it fills while
-// it plays. Hovering or focusing pauses the cycle; picking a tab stops it on that scene. Without motion the scenes
-// still take turns, but cross-fade with their messages already in place.
+// it plays. Picking a tab stops it on that scene. Reduced motion starts on the first example and waits for a pick.
 import Chat from '../chat/Chat.astro'
 import CloneMark from '../chat/CloneMark.astro'
 import Message from '../chat/Message.astro'
 import ReactionChip from '../chat/ReactionChip.astro'
-
-const EMMA = { initials: 'EL', name: 'Emma Lee', isColleague: true }
-const YOU = { initials: 'YOU', name: 'You', isColleague: false }
+import { CHANNEL, EMMA, REQUEST } from './checkout'
+import Peeker from './Peeker.astro'
 
 const SCENES = [
   {
     who: 'Developers',
-    chat: { title: '# shop-backend', isSelfDm: false },
-    ask: { ...EMMA, time: '09:12', text: 'can you check SHOP-142? Guest checkout fails when the cart has a gift card.' },
-    reply: { time: '09:12', lines: ["I'm on it, SHOP-142.", "I'll post here when it's on dev."] },
+    channel: '# shop-backend',
+    ask: { initials: 'MK', name: 'Max Kim', time: '09:05', text: 'is amountDue in cents? I see 1500 after applying a $20 gift card.' },
+    reply: { time: '09:06', lines: ['Yep. On a $35 order that leaves $15.', 'I checked checkout.ts.'] },
   },
   {
     who: 'PMs',
-    chat: { title: 'You', isSelfDm: true },
-    ask: { ...YOU, time: '09:40', text: 'Can guests pay with a gift card yet?' },
+    channel: CHANNEL,
+    ask: { ...EMMA, time: '09:12', text: REQUEST },
     reply: {
-      time: '09:41',
-      lines: ['Yes, when the card covers the whole cart.', 'A partial one is refused, says checkout/gift-card.ts.'],
+      time: '09:13',
+      lines: ["I'll try the same order as a guest.", "I'll post here when I know what's going on."],
     },
   },
   {
     who: 'Designers',
-    chat: { title: 'You', isSelfDm: true },
-    ask: { ...YOU, time: '10:05', text: 'Which buttons does the checkout screen show?' },
+    channel: '# design',
+    ask: { initials: 'JR', name: 'Jo Rivera', time: '09:22', text: 'what does the pay button say when the gift card only covers part of the order?' },
     reply: {
-      time: '10:06',
-      lines: ['Apply gift card, Pay now and Back to cart.', 'Top to bottom, from CheckoutScreen.tsx.'],
-    },
-  },
-  {
-    who: 'Everyone',
-    chat: { title: '# shop-backend', isSelfDm: false },
-    ask: { ...EMMA, time: '13:20', text: 'is the gift-card fix on dev yet?' },
-    reply: {
-      time: '13:21',
-      lines: ['Yes, since 11:07.', 'SHOP-142, and my pull request #88 is merged.'],
+      time: '09:23',
+      lines: ['For a $35 order with a $20 gift card, it says “Pay $15”.', 'The label uses the remaining balance.'],
     },
   },
 ] as const
 
-// The keyframes below give each scene a quarter of the cycle.
-if (SCENES.length !== 4) {
-  throw new Error(`HeroScenes plays exactly 4 scenes, got ${SCENES.length}`)
+// The keyframes below give each scene a third of the cycle.
+if (SCENES.length !== 3) {
+  throw new Error(`HeroScenes plays exactly 3 scenes, got ${SCENES.length}`)
 }
 ---
 
 <div class="dd-sc">
+  <Peeker />
   <fieldset class="dd-sc__tabs">
-    <legend class="dd-vh">Show the conversation with</legend>
+    <legend class="dd-vh">Examples of questions from your team in Slack</legend>
     {
       SCENES.map((scene, i) => (
         <label class="dd-sc__tab" style={`--i:${i}`}>
@@ -67,17 +57,15 @@ if (SCENES.length !== 4) {
   </fieldset>
   <div class="dd-sc__stage">
     {
-      SCENES.map(({ chat, ask: { text, ...author }, reply }, i) => (
-        <div class="dd-sc__scene" style={`--i:${i}`}>
-          <Chat title={chat.title} isSelfDm={chat.isSelfDm}>
-            <Message {...author}>
+      SCENES.map(({ who, channel, ask: { text, ...author }, reply }, i) => (
+        <div class="dd-sc__scene" style={`--scene-${i}:visible`}>
+          <Chat title={channel}>
+            <Message {...author} isColleague>
               <div class="dd-m__t">
-                {author.isColleague && <span style="color:var(--link)">@you </span>}
+                <span style="color:var(--link)">@you </span>
                 {text}
               </div>
-              <div class="dd-sc__react">
-                <ReactionChip />
-              </div>
+              {who !== 'PMs' && <div class="dd-sc__react"><ReactionChip /></div>}
             </Message>
             <div class="dd-sc__reply">
               <span class="dd-sc__typing" aria-hidden="true">
@@ -86,12 +74,12 @@ if (SCENES.length !== 4) {
                 <i style="--dot:2" />
               </span>
               <div class="dd-sc__said">
-                <Message {...YOU} time={reply.time} isInThread>
+                <Message initials="YOU" name="You" time={reply.time} isInThread>
                   <div class="dd-m__t">
                     <CloneMark />
-                    {reply.lines[0]}
+                    <em>{reply.lines[0]}</em>
                   </div>
-                  <div class="dd-m__t dd-sc__more">{reply.lines[1]}</div>
+                  <div class="dd-m__t dd-sc__more"><em>{reply.lines[1]}</em></div>
                 </Message>
               </div>
             </div>
@@ -104,25 +92,45 @@ if (SCENES.length !== 4) {
 
 <style>
   .dd-sc {
-    --window: 8s;
-    --cycle: calc(var(--window) * 4);
+    /* Leave most of each window to read the full reply, after typing and the reveal. */
+    --window: 10s;
+    --cycle: calc(var(--window) * 3);
+    --play: running;
+    /* The row needs 193px (125px for the long labels, 16px padding, 44px for PMs, 8px gaps).
+       Reserve 200px on the spacing grid, plus the gap to Misha. */
+    --peek: min(32cqi, 162px, 100cqi - 200px - var(--space-2));
+    container-type: inline-size;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dd-sc:is(:hover, :focus-within) {
+    --play: paused;
   }
 
   /* The tabs. */
 
   .dd-sc__tabs {
+    grid-area: 1 / 1;
+    align-self: end;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-4);
-    padding: 0;
+    gap: var(--space-1);
+    margin: 0 calc(var(--peek) + var(--space-2)) 0 0;
+    min-width: 0;
+    padding: 0 0 var(--space-3);
     border: 0;
   }
 
   .dd-sc__tab {
     position: relative;
+    flex: 1 0 auto;
+    display: grid;
+    place-items: center;
     overflow: hidden;
-    padding: 6px 12px 8px;
+    padding: 6px var(--space-1) 8px;
+    min-width: 44px;
+    min-height: 44px;
     font: 600 13px/16px var(--font-sans);
     background: var(--misha-tint);
     color: var(--ink);
@@ -150,6 +158,8 @@ if (SCENES.length !== 4) {
   /* The scenes share one cell, so the stage keeps the tallest one's height. */
 
   .dd-sc__stage {
+    position: relative;
+    background: var(--surface-200);
     display: grid;
   }
 
@@ -189,8 +199,7 @@ if (SCENES.length !== 4) {
     background: var(--ink);
   }
 
-  /* Each part plays in its scene's window: the cycle long, shifted by the scenes before it. The delays are negative,
-     so every part starts at once, part-way through its cycle, instead of showing its first keyframe while it waits. */
+  /* The conversation and mascot repeat each window. Only the scene and tab selection span the full cycle. */
   .dd-sc__tab,
   .dd-sc__tab::after,
   .dd-sc__scene,
@@ -199,11 +208,17 @@ if (SCENES.length !== 4) {
   .dd-sc__typing i,
   .dd-sc__said,
   .dd-sc__more {
-    animation-duration: var(--cycle);
-    animation-delay: calc((var(--i) - 4) * var(--window));
+    animation-duration: var(--window);
     animation-iteration-count: infinite;
     animation-fill-mode: both;
     animation-timing-function: ease-out;
+    animation-play-state: var(--play);
+  }
+
+  .dd-sc__tab,
+  .dd-sc__tab::after {
+    animation-duration: var(--cycle);
+    animation-delay: calc(var(--i) * var(--window) - var(--cycle));
   }
 
   .dd-sc__tab {
@@ -217,7 +232,10 @@ if (SCENES.length !== 4) {
   }
 
   .dd-sc__scene {
+    /* One unshifted clock keeps exactly one conversation visible at the handoff. */
+    animation-duration: var(--cycle);
     animation-name: dd-sc-scene;
+    animation-timing-function: step-end;
   }
 
   .dd-sc__react {
@@ -242,10 +260,15 @@ if (SCENES.length !== 4) {
     animation-name: dd-sc-more;
   }
 
-  /* Looking at a scene holds it. */
-  .dd-sc:is(:hover, :focus-within) :is(.dd-sc__tab, .dd-sc__stage *),
-  .dd-sc:is(:hover, :focus-within) .dd-sc__tab::after {
-    animation-play-state: paused;
+  /* Show a paused reply without restarting its clock: removing the animation here would desync it from the tabs. */
+  .dd-sc:is(:hover, :focus-within) :is(.dd-sc__react, .dd-sc__said, .dd-sc__more) {
+    opacity: 1 !important;
+    scale: 1 !important;
+    translate: none !important;
+  }
+
+  .dd-sc:is(:hover, :focus-within) .dd-sc__typing {
+    visibility: hidden;
   }
 
   /* A picked tab stops the cycle and shows its scene whole. */
@@ -263,19 +286,14 @@ if (SCENES.length !== 4) {
     color: var(--on-ink);
   }
 
-  .dd-sc:has(.dd-sc__tab:nth-child(2) input:checked) .dd-sc__scene:nth-child(1),
-  .dd-sc:has(.dd-sc__tab:nth-child(3) input:checked) .dd-sc__scene:nth-child(2),
-  .dd-sc:has(.dd-sc__tab:nth-child(4) input:checked) .dd-sc__scene:nth-child(3),
-  .dd-sc:has(.dd-sc__tab:nth-child(5) input:checked) .dd-sc__scene:nth-child(4) {
+  .dd-sc:has(input[value="0"]:checked) .dd-sc__scene:nth-child(1),
+  .dd-sc:has(input[value="1"]:checked) .dd-sc__scene:nth-child(2),
+  .dd-sc:has(input[value="2"]:checked) .dd-sc__scene:nth-child(3) {
     visibility: visible;
   }
 
-  /* Without motion the scenes cross-fade in place, already written. */
   @media (prefers-reduced-motion: reduce) {
-    .dd-sc__scene {
-      animation-name: dd-sc-fade;
-    }
-
+    .dd-sc__tab, .dd-sc__tab::after, .dd-sc__scene,
     .dd-sc__react,
     .dd-sc__typing,
     .dd-sc__typing i,
@@ -283,16 +301,21 @@ if (SCENES.length !== 4) {
     .dd-sc__more {
       animation: none;
     }
+
+    .dd-sc:not(:has(input:checked)) .dd-sc__tab:first-of-type {
+      background: var(--ink);
+      color: var(--on-ink);
+    }
   }
 
-  /* One window is 25% of the cycle; every keyframe below sits inside it. */
+  /* Round thirds down at the CSS minifier's precision so a handoff never lags the next tab. */
   @keyframes dd-sc-tab {
     0% {
       background: var(--ink);
       color: var(--on-ink);
     }
 
-    25%,
+    33.3333%,
     100% {
       background: var(--misha-tint);
       color: var(--ink);
@@ -304,68 +327,33 @@ if (SCENES.length !== 4) {
       scale: 0 1;
     }
 
-    25% {
+    33.3333% {
       scale: 1 1;
+      animation-timing-function: step-start;
     }
 
-    25.01%,
     100% {
       scale: 0 1;
     }
   }
 
   @keyframes dd-sc-scene {
-    0% {
-      visibility: hidden;
-      opacity: 0;
-      translate: 0 16px;
-    }
-
-    2%,
-    23% {
-      visibility: visible;
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    25%,
-    100% {
-      visibility: hidden;
-      opacity: 0;
-      translate: 0 -8px;
-    }
-  }
-
-  @keyframes dd-sc-fade {
-    0% {
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    2%,
-    23% {
-      visibility: visible;
-      opacity: 1;
-    }
-
-    25%,
-    100% {
-      visibility: hidden;
-      opacity: 0;
-    }
+    0%, 100% { visibility: var(--scene-0, hidden); }
+    33.3333% { visibility: var(--scene-1, hidden); }
+    66.6666% { visibility: var(--scene-2, hidden); }
   }
 
   @keyframes dd-sc-react {
     0%,
-    5% {
+    10% {
       scale: 0;
     }
 
-    7% {
+    15% {
       scale: 1.2;
     }
 
-    8%,
+    20%,
     100% {
       scale: 1;
     }
@@ -373,16 +361,16 @@ if (SCENES.length !== 4) {
 
   @keyframes dd-sc-typing {
     0%,
-    6% {
+    15% {
       opacity: 0;
     }
 
-    7%,
-    10% {
+    20%,
+    30% {
       opacity: 1;
     }
 
-    10.5%,
+    32.5%,
     100% {
       opacity: 0;
     }
@@ -401,12 +389,12 @@ if (SCENES.length !== 4) {
 
   @keyframes dd-sc-said {
     0%,
-    10% {
+    30% {
       opacity: 0;
       translate: 0 8px;
     }
 
-    12%,
+    35%,
     100% {
       opacity: 1;
       translate: 0 0;
@@ -415,11 +403,11 @@ if (SCENES.length !== 4) {
 
   @keyframes dd-sc-more {
     0%,
-    14% {
+    40% {
       opacity: 0;
     }
 
-    16%,
+    45%,
     100% {
       opacity: 1;
     }

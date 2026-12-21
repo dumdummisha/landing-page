@@ -7,26 +7,27 @@ import Reaction from '../mascot/Reaction.astro'
 ---
 
 <Band tone="yellow" width={880}>
-  <SectionHead eyebrow="What I won't do" title="A short list, on purpose.">
-    The rules I work by. I can still get things wrong, which is why I ask you first.
+  <SectionHead title="What I won't do">
+    I can still get things wrong. That's why I ask you first by default.
   </SectionHead>
   <ul class="dd-wont">
-    <Limit icon="check" title="Nothing goes out and no work starts without your OK.">
+    <Limit icon="check" title="Post or start work without your OK while approvals are on.">
       Replies, reactions, files and worker starts wait in my window until you approve them. Reading doesn't wait, and an
       approved worker carries on without asking again. It's on from the start, and you switch it off once you trust me.
     </Limit>
-    <Limit icon="lock" title="Won't share credentials or private messages.">
-      Those are my instructions, whoever asks. If they ask again, they get a <Reaction name="cactus" size={20} />.
+    <Limit icon="branch" title="Change a colleague's code without their OK.">
+      My instructions say to ask the owner before changing their code or pull request. You tell my workers
+      where they may merge, including dependency updates. Workers run with your permissions.
     </Limit>
-    <Limit icon="branch" title="Never changes a colleague's code without their OK.">
-      I merge only in repositories you allow, dependency-bot pull requests included. A colleague's code or pull request
-      needs their own approval.
+    <Limit icon="user" title="Take work from someone you haven't approved.">
+      In a project's channels I answer only the people you list for it. In other channels a mention or thread reply
+      can reach me too, but that doesn't give anyone permission to start work.
     </Limit>
-    <Limit icon="user" title="Only people you allow can ask me for changes.">
-      In a named project's channels I answer only the people you list for it. Anywhere else, anyone can still ask questions.
+    <Limit icon="chat" title="Speak for you when someone wants the real you.">
+      I can ask Emma to try checkout again. I can't promise you'll join her on a call at four.
     </Limit>
-    <Limit icon="chat" title="Steps aside when someone wants the real you.">
-      Ask for the person, and you get the person.
+    <Limit icon="lock" title="Hand out credentials or private messages.">
+      I'm told to refuse, whoever asks. My second no looks like this: <Reaction name="cactus" size={20} />
     </Limit>
   </ul>
   <p class="dd-wont__more">
